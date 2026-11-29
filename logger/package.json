@@ -1,6 +1,6 @@
 {
   "name": "study-focus-logger",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Reads Study Focus Tracker events from the Arduino over USB serial and saves study sessions",
   "type": "module",
   "main": "index.js",

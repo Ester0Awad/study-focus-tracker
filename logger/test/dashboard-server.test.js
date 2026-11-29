@@ -23,3 +23,10 @@ test("serves sessions as JSON", async () => {
 test("unknown paths are 404", async () => {
   assert.equal((await fetch(base + "/nope")).status, 404);
 });
+
+test("serves sessions as a CSV download", async () => {
+  const res = await fetch(base + "/api/sessions.csv");
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get("content-disposition"), /study-sessions\.csv/);
+  assert.match(await res.text(), /^started_at,ended_at,/);
+});

@@ -3,6 +3,7 @@
 import { createServer } from "node:http";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { sessionsToCsv } from "./sessions.js";
 
 const PORT = process.env.PORT || 5173;
 const root = new URL("../", import.meta.url);
@@ -14,11 +15,18 @@ const files = {
 export const server = createServer((req, res) => {
   // Ignore the query string (?goal=60) when matching paths.
   const path = new URL(req.url, "http://localhost").pathname;
+  const real = new URL("data/sessions.json", root);
+  const dataFile = existsSync(real) ? real : new URL("dashboard/sample-sessions.json", root);
   if (path === "/api/sessions") {
-    const real = new URL("data/sessions.json", root);
-    const file = existsSync(real) ? real : new URL("dashboard/sample-sessions.json", root);
     res.writeHead(200, { "Content-Type": "application/json", "X-Sample-Data": String(!existsSync(real)) });
-    return res.end(readFileSync(file));
+    return res.end(readFileSync(dataFile));
+  }
+  if (path === "/api/sessions.csv") {
+    res.writeHead(200, {
+      "Content-Type": "text/csv; charset=utf-8",
+      "Content-Disposition": 'attachment; filename="study-sessions.csv"',
+    });
+    return res.end(sessionsToCsv(JSON.parse(readFileSync(dataFile, "utf8"))));
   }
   const match = files[path];
   if (!match) {

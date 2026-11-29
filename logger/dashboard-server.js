@@ -2,6 +2,7 @@
 // If there's no real data yet, it serves sample data so the dashboard still works.
 import { createServer } from "node:http";
 import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 const PORT = process.env.PORT || 5173;
 const root = new URL("../", import.meta.url);
@@ -10,18 +11,25 @@ const files = {
   "/sessions.js": ["logger/sessions.js", "text/javascript"],
 };
 
-createServer((req, res) => {
-  if (req.url === "/api/sessions") {
+export const server = createServer((req, res) => {
+  // Ignore the query string (?goal=60) when matching paths.
+  const path = new URL(req.url, "http://localhost").pathname;
+  if (path === "/api/sessions") {
     const real = new URL("data/sessions.json", root);
     const file = existsSync(real) ? real : new URL("dashboard/sample-sessions.json", root);
     res.writeHead(200, { "Content-Type": "application/json", "X-Sample-Data": String(!existsSync(real)) });
     return res.end(readFileSync(file));
   }
-  const match = files[req.url];
+  const match = files[path];
   if (!match) {
     res.writeHead(404);
     return res.end("Not found");
   }
   res.writeHead(200, { "Content-Type": match[1] });
   res.end(readFileSync(new URL(match[0], root)));
-}).listen(PORT, () => console.log(`Dashboard: http://localhost:${PORT}`));
+});
+
+// Start listening only when run directly (tests import `server` instead).
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  server.listen(PORT, () => console.log(`Dashboard: http://localhost:${PORT}`));
+}

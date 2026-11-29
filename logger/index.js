@@ -7,22 +7,13 @@
 //   npm start -- COM3                       (Windows)
 //   npm start -- --replay sample-events.txt (no hardware: replay recorded lines)
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendSession } from "./storage.js";
 import { createInterface } from "node:readline";
 import { createReadStream } from "node:fs";
 import { parseLine, pickArduinoPort, SessionTracker } from "./sessions.js";
 
-const DATA_FILE = new URL("../data/sessions.json", import.meta.url);
-
-function loadSessions() {
-  return existsSync(DATA_FILE) ? JSON.parse(readFileSync(DATA_FILE, "utf8")) : [];
-}
-
 function saveSession(session) {
-  mkdirSync(new URL("../data/", import.meta.url), { recursive: true });
-  const sessions = loadSessions();
-  sessions.push(session);
-  writeFileSync(DATA_FILE, JSON.stringify(sessions, null, 2) + "\n");
+  appendSession(session);
   console.log(
     `Saved session: ${session.focus_minutes} focus min of ${session.session_minutes} min (${Math.round(session.focus_ratio * 100)}%)`
   );

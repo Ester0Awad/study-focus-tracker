@@ -3,7 +3,7 @@
 //        npm run summary -- --days 14 (a different number of days)
 //        npm run summary -- --sample   (the dashboard's sample data)
 import { existsSync, readFileSync } from "node:fs";
-import { dayKey, focusByDay, studyStreak } from "./sessions.js";
+import { dayKey, focusByDay, personalBests, studyStreak } from "./sessions.js";
 
 const file = process.argv.includes("--sample")
   ? new URL("../dashboard/sample-sessions.json", import.meta.url)
@@ -38,3 +38,9 @@ for (let i = numDays - 1; i >= 0; i--) {
 }
 console.log(`\nTotal: ${Math.floor(total / 60)}h ${Math.round(total % 60)}m`);
 console.log(`Streak: ${studyStreak(sessions, end)} days with 30+ minutes`);
+
+const { longestSession, bestDay } = personalBests(sessions);
+if (longestSession) {
+  console.log(`Longest session: ${Math.round(longestSession.focus_minutes)}m focus`);
+  console.log(`Best day: ${Math.round(bestDay.minutes)}m on ${bestDay.day}`);
+}

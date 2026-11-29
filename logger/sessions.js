@@ -93,6 +93,22 @@ export function focusByWeek(sessions) {
 }
 
 /**
+ * Personal bests: the longest single focus session and the day with the most focus.
+ * Returns null for each when there are no sessions.
+ */
+export function personalBests(sessions) {
+  let longest = null;
+  for (const s of sessions) {
+    if (!longest || s.focus_minutes > longest.focus_minutes) longest = s;
+  }
+  let bestDay = null;
+  for (const [day, minutes] of Object.entries(focusByDay(sessions))) {
+    if (!bestDay || minutes > bestDay.minutes) bestDay = { day, minutes };
+  }
+  return { longestSession: longest, bestDay };
+}
+
+/**
  * Number of days in a row, up to `today`, with at least `goalMinutes` of focus.
  * If today's goal isn't met yet, the streak counts back from yesterday, so it
  * doesn't drop to 0 in the morning before you've studied.

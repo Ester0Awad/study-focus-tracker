@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseLine, SessionTracker, focusByDay, studyStreak, pickArduinoPort, focusByWeek } from "../sessions.js";
+import { parseLine, SessionTracker, focusByDay, studyStreak, pickArduinoPort, focusByWeek, personalBests } from "../sessions.js";
 
 test("parseLine reads JSON events and ignores noise", () => {
   assert.deepEqual(parseLine('{"event":"present","ms":10}\r'), { event: "present", ms: 10 });
@@ -117,4 +117,12 @@ test("sessions shorter than a minute are ignored (accidental button presses)", (
   const t2 = new SessionTracker({ minMinutes: 0 });
   t2.handle({ event: "session_start" });
   assert.notEqual(t2.handle({ event: "session_end", focus_ms: 2000, session_ms: 4000 }), null);
+});
+
+test("personalBests finds the longest session and the best day", () => {
+  const sessions = [day("2026-11-27", 50), day("2026-11-28", 30), day("2026-11-28", 40)];
+  const { longestSession, bestDay } = personalBests(sessions);
+  assert.equal(longestSession.focus_minutes, 50);
+  assert.deepEqual(bestDay, { day: "2026-11-28", minutes: 70 });
+  assert.deepEqual(personalBests([]), { longestSession: null, bestDay: null });
 });

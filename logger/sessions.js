@@ -22,8 +22,10 @@ export function parseLine(line) {
  * `now` is the laptop's Date, because the Arduino's clock resets on reboot.
  */
 export class SessionTracker {
-  constructor() {
+  /** Sessions shorter than `minMinutes` (e.g. a double-pressed button) are dropped. */
+  constructor({ minMinutes = 1 } = {}) {
     this.current = null;
+    this.minMinutes = minMinutes;
   }
 
   handle(event, now = new Date()) {
@@ -40,6 +42,10 @@ export class SessionTracker {
         return null;
       case "session_end": {
         if (!this.current) return null;
+        if (event.session_ms < this.minMinutes * 60000) {
+          this.current = null;
+          return null;
+        }
         const session = {
           ...this.current,
           ended_at: now.toISOString(),

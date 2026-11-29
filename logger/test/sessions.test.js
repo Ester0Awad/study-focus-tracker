@@ -109,3 +109,12 @@ test("focusByWeek groups sessions into Monday-to-Sunday weeks", () => {
   ];
   assert.deepEqual(focusByWeek(sessions), { "2026-11-16": 30, "2026-11-23": 75.5 });
 });
+
+test("sessions shorter than a minute are ignored (accidental button presses)", () => {
+  const t = new SessionTracker();
+  t.handle({ event: "session_start" });
+  assert.equal(t.handle({ event: "session_end", focus_ms: 2000, session_ms: 4000 }), null);
+  const t2 = new SessionTracker({ minMinutes: 0 });
+  t2.handle({ event: "session_start" });
+  assert.notEqual(t2.handle({ event: "session_end", focus_ms: 2000, session_ms: 4000 }), null);
+});

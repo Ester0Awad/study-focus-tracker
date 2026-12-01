@@ -22,6 +22,10 @@ if (!Number.isInteger(numDays) || numDays < 1) {
 }
 
 const sessions = JSON.parse(readFileSync(file, "utf8"));
+if (sessions.length === 0) {
+  console.log("No sessions recorded yet. Press the button on the tracker to start one!");
+  process.exit(0);
+}
 const byDay = focusByDay(sessions);
 const end = sessions.length ? new Date(sessions.at(-1).started_at) : new Date();
 const max = Math.max(60, ...Object.values(byDay));

@@ -23,3 +23,13 @@ jobs:
         run: |
           npm start -- --replay sample-events.txt
           test -f ../data/sessions.json
+
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile the Arduino sketch for the Uno
+        uses: arduino/compile-sketches@v1
+        with:
+          fqbn: arduino:avr:uno
+          sketch-paths: firmware/study_focus_tracker

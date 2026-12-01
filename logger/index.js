@@ -36,6 +36,16 @@ async function openLines(args) {
   return port.pipe(new ReadlineParser({ delimiter: "\n" }));
 }
 
+if (process.argv.includes("--help") || process.argv.includes("-h")) {
+  console.log(`Usage:
+  npm start                               find the Arduino automatically
+  npm start -- <port>                     use a specific serial port (e.g. /dev/tty.usbmodem1101, COM3)
+  npm start -- --replay <file>            replay recorded events without hardware
+
+Sessions are saved to data/sessions.json. See also: npm run dashboard, npm run summary.`);
+  process.exit(0);
+}
+
 const tracker = new SessionTracker();
 const lines = await openLines(process.argv.slice(2));
 lines.on("line", handle); // readline interface

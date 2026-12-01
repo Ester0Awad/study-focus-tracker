@@ -55,7 +55,7 @@ A desk device that tracks how long I actually study. An Arduino detects when I'm
 
 ## Firmware
 
-Open `firmware/study_focus_tracker/study_focus_tracker.ino` in the Arduino IDE, select **Arduino Uno**, and upload. Open the Serial Monitor at **115200 baud** to see events like:
+Open `firmware/study_focus_tracker/study_focus_tracker.ino` in the Arduino IDE, select **Arduino Uno**, and upload. GitHub Actions compiles the sketch for the Uno on every push, so it's known to build; it still needs to be tested on real hardware. Open the Serial Monitor at **115200 baud** to see events like:
 
 ```json
 {"event":"session_start","ms":5120,"focus_ms":0,"session_ms":0}

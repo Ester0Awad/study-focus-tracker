@@ -34,6 +34,12 @@ A desk device that tracks how long I actually study. An Arduino detects when I'm
 | Breadboard + jumper wires | | |
 | USB cable | 1 | Power + data to the laptop |
 
+## Requirements
+
+- [Arduino IDE](https://www.arduino.cc/en/software) 2.x (or `arduino-cli`) to upload the firmware
+- [Node.js](https://nodejs.org) 20 or newer for the logger and dashboard (`.nvmrc` pins 22)
+- No extra Arduino libraries: the sketch uses only the built-in core
+
 ## Wiring
 
 ![Wiring diagram: HC-SR04 on 5V, D9, D10 and GND; button from D2 to GND; LED on D13 through a 220 ohm resistor to GND](docs/wiring.svg)

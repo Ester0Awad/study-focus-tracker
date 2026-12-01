@@ -44,7 +44,13 @@ lines.on("data", handle); // serialport parser
 function handle(line) {
   const event = parseLine(String(line));
   if (!event) return;
-  console.log(event.event);
+  if (event.event === "status") {
+    // Sent every minute during a session: show progress so far.
+    const min = (ms) => Math.round((ms ?? 0) / 60000);
+    console.log(`status: ${min(event.focus_ms)} min focus of ${min(event.session_ms)} min`);
+  } else {
+    console.log(event.event);
+  }
   const session = tracker.handle(event);
   if (session) saveSession(session);
 }

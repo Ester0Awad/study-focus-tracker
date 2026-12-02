@@ -3,7 +3,7 @@
 //        npm run summary -- --days 14 (a different number of days)
 //        npm run summary -- --sample   (the dashboard's sample data)
 import { existsSync, readFileSync } from "node:fs";
-import { dayKey, focusByDay, personalBests, studyStreak } from "./sessions.js";
+import { dayKey, focusByDay, focusByHour, personalBests, studyStreak } from "./sessions.js";
 
 const file = process.argv.includes("--sample")
   ? new URL("../dashboard/sample-sessions.json", import.meta.url)
@@ -48,3 +48,8 @@ if (longestSession) {
   console.log(`Longest session: ${Math.round(longestSession.focus_minutes)}m focus`);
   console.log(`Best day: ${Math.round(bestDay.minutes)}m on ${bestDay.day}`);
 }
+
+const hours = focusByHour(sessions);
+const bestHour = hours.indexOf(Math.max(...hours));
+const ampm = (h) => `${h % 12 || 12} ${h < 12 ? "AM" : "PM"}`;
+console.log(`Best time to study: sessions starting ${ampm(bestHour)}-${ampm((bestHour + 1) % 24)}`);

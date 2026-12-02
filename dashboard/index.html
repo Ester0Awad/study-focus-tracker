@@ -57,6 +57,12 @@ import { focusByDay, focusByWeek, focusByHour, dayKey, studyStreak, personalBest
 const res = await fetch("/api/sessions");
 const sessions = await res.json();
 document.getElementById("sample").hidden = res.headers.get("X-Sample-Data") !== "true";
+if (sessions.length === 0) {
+  document.getElementById("sample").insertAdjacentHTML(
+    "afterend",
+    '<p class="notice">No sessions yet. Press the button on the tracker to start your first study session; it will appear here when you end it.</p>'
+  );
+}
 
 const byDay = focusByDay(sessions);
 const last = sessions.length ? new Date(sessions.at(-1).started_at) : new Date();

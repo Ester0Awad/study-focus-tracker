@@ -6,6 +6,8 @@
 // - Focus time only counts while a session is running AND someone is present.
 // - Prints one JSON event per line over serial (115200 baud) for the laptop logger.
 
+const char FIRMWARE_VERSION[] = "0.3.0";
+
 const uint8_t TRIG_PIN = 9;
 const uint8_t ECHO_PIN = 10;
 const uint8_t BUTTON_PIN = 2;  // other leg to GND, uses INPUT_PULLUP
@@ -61,6 +63,11 @@ void printEvent(const char* name) {
   Serial.print(name);
   Serial.print(F("\",\"ms\":"));
   Serial.print(millis());
+  if (strcmp(name, "boot") == 0) {
+    Serial.print(F(",\"fw\":\""));
+    Serial.print(FIRMWARE_VERSION);
+    Serial.print(F("\""));
+  }
   if (sessionActive) {
     Serial.print(F(",\"focus_ms\":"));
     Serial.print(focusMs);

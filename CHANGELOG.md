@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- LED blinks while you're away during a session (on = focusing, off = no session).
+- The board reports its firmware version on boot; the logger prints it.
+- Focus by hour of day: a chart on the dashboard and "best time to study" in `npm run summary`.
+- The logger shows focus progress every minute during a session, and has `--help`.
+- Getting-started messages on the dashboard and in `npm run summary` when there are no sessions yet.
+- CI compiles the Arduino firmware for the Uno; Dependabot keeps dependencies updated.
+- `.editorconfig`, `.nvmrc` and a Requirements section in the README.
+
 ## 0.2.0 — 2026-11-29
 
 ### Added

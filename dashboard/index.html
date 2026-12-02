@@ -46,12 +46,13 @@
     <div class="progress" role="progressbar" aria-label="Weekly goal progress" aria-valuemin="0" aria-valuemax="100" id="week-bar"><div style="width:0"></div></div>
   </section>
   <section class="card"><div class="label">Focus minutes per day (last 14 days)</div><svg id="chart" viewBox="0 0 800 260" role="img" aria-label="Bar chart of focus minutes per day"></svg></section>
+  <section class="card" style="margin-top:12px"><div class="label">When you focus (minutes by start hour)</div><svg id="hours" viewBox="0 0 800 140" role="img" aria-label="Bar chart of focus minutes by hour of day"></svg></section>
   <section class="card" style="margin-top:12px"><div class="label">Recent sessions · <a href="/api/sessions.csv" download>Download CSV</a></div>
     <table><thead><tr><th>Start</th><th>Length</th><th>Focus</th><th>Focus ratio</th><th>Times away</th></tr></thead><tbody id="rows"></tbody></table>
   </section>
 </main>
 <script type="module">
-import { focusByDay, focusByWeek, dayKey, studyStreak, personalBests } from "/sessions.js";
+import { focusByDay, focusByWeek, focusByHour, dayKey, studyStreak, personalBests } from "/sessions.js";
 
 const res = await fetch("/api/sessions");
 const sessions = await res.json();
@@ -112,6 +113,17 @@ days.forEach((d, i) => {
   out += `<text class="axis" x="${x + step * 0.3}" y="${H - 10}" text-anchor="middle">${d.getMonth() + 1}/${d.getDate()}</text>`;
 });
 svg.innerHTML = out;
+
+// Focus by hour of day
+const hours = focusByHour(sessions);
+const hMax = Math.max(1, ...hours);
+const hStep = (W - left) / 24;
+document.getElementById("hours").innerHTML = hours.map((v, h) => {
+  const bh = 100 * (v / hMax);
+  const x = left + h * hStep + hStep * 0.15;
+  return `<rect x="${x}" y="${110 - bh}" width="${hStep * 0.7}" height="${bh}" rx="2" fill="var(--bar)"><title>${h}:00: ${fmt(v)}</title></rect>` +
+    (h % 3 === 0 ? `<text class="axis" x="${x + hStep * 0.35}" y="130" text-anchor="middle">${h}h</text>` : "");
+}).join("");
 
 // Table
 document.getElementById("rows").innerHTML = sessions.slice(-8).reverse().map((s) => `

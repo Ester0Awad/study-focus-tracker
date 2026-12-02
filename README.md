@@ -17,7 +17,7 @@ A desk device that tracks how long I actually study. An Arduino detects when I'm
 ```
 
 1. **Arduino Uno** measures the distance to my chair with an ultrasonic sensor. If something is closer than a threshold for a few seconds, I'm "at the desk."
-2. **Button** starts and stops a study session. The **LED** is on while a session is running.
+2. **Button** starts and stops a study session. The **LED** is on while a session is running and you're at the desk, and blinks while you're away.
 3. During a session, time only counts as **focus time** while I'm at the desk, so breaks are excluded automatically.
 4. The Arduino prints one JSON event per line over USB serial.
 5. A **Node.js logger** on my laptop reads those events and saves sessions to a file.

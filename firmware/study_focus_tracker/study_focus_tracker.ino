@@ -1,7 +1,8 @@
 // Study Focus Tracker - Arduino Uno firmware
 //
 // - HC-SR04 ultrasonic sensor detects whether someone is sitting at the desk.
-// - A button starts/stops a study session; the LED is on during a session.
+// - A button starts/stops a study session. During a session the LED is on while
+//   you're at the desk and blinks while you're away (focus time is paused).
 // - Focus time only counts while a session is running AND someone is present.
 // - Prints one JSON event per line over serial (115200 baud) for the laptop logger.
 
@@ -18,6 +19,9 @@ const unsigned long MEASURE_INTERVAL_MS = 200;
 
 // Button
 const unsigned long DEBOUNCE_MS = 50;
+
+// LED blink speed while away during a session
+const unsigned long AWAY_BLINK_MS = 500;
 
 // Status heartbeat while a session is running
 const unsigned long STATUS_INTERVAL_MS = 60000;
@@ -87,7 +91,6 @@ void startSession(unsigned long now) {
   focusMs = 0;
   lastFocusUpdateMs = now;
   lastStatusMs = now;
-  digitalWrite(LED_PIN, HIGH);
   printEvent("session_start");
 }
 
@@ -95,7 +98,6 @@ void endSession(unsigned long now) {
   updateFocusTime(now);
   printEvent("session_end");  // includes final focus_ms and session_ms
   sessionActive = false;
-  digitalWrite(LED_PIN, LOW);
 }
 
 void handleButton(unsigned long now) {
@@ -144,10 +146,22 @@ void setup() {
   printEvent("boot");
 }
 
+// On = focusing, blinking = session running but you're away, off = no session.
+void updateLed(unsigned long now) {
+  if (!sessionActive) {
+    digitalWrite(LED_PIN, LOW);
+  } else if (present) {
+    digitalWrite(LED_PIN, HIGH);
+  } else {
+    digitalWrite(LED_PIN, (now / AWAY_BLINK_MS) % 2 ? HIGH : LOW);
+  }
+}
+
 void loop() {
   unsigned long now = millis();
   handleButton(now);
   handlePresence(now);
+  updateLed(now);
 
   if (sessionActive && now - lastStatusMs >= STATUS_INTERVAL_MS) {
     updateFocusTime(now);

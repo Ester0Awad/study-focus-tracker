@@ -93,6 +93,19 @@ export function focusByWeek(sessions) {
 }
 
 /**
+ * Focus minutes by the hour of day each session started (0-23), as an array of 24 numbers.
+ * Shows when you usually study best.
+ */
+export function focusByHour(sessions) {
+  const hours = Array(24).fill(0);
+  for (const s of sessions) {
+    const h = new Date(s.started_at).getHours();
+    hours[h] = round1(hours[h] + s.focus_minutes);
+  }
+  return hours;
+}
+
+/**
  * Personal bests: the longest single focus session and the day with the most focus.
  * Returns null for each when there are no sessions.
  */

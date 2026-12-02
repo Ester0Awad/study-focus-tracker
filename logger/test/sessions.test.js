@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseLine, SessionTracker, focusByDay, studyStreak, pickArduinoPort, focusByWeek, personalBests } from "../sessions.js";
+import { parseLine, SessionTracker, focusByDay, studyStreak, pickArduinoPort, focusByWeek, personalBests, focusByHour } from "../sessions.js";
 
 test("parseLine reads JSON events and ignores noise", () => {
   assert.deepEqual(parseLine('{"event":"present","ms":10}\r'), { event: "present", ms: 10 });
@@ -125,4 +125,17 @@ test("personalBests finds the longest session and the best day", () => {
   assert.equal(longestSession.focus_minutes, 50);
   assert.deepEqual(bestDay, { day: "2026-11-28", minutes: 70 });
   assert.deepEqual(personalBests([]), { longestSession: null, bestDay: null });
+});
+
+test("focusByHour adds up focus by the hour a session started", () => {
+  const sessions = [
+    { started_at: "2026-11-30T09:15:00", focus_minutes: 40 },
+    { started_at: "2026-12-01T09:50:00", focus_minutes: 20.5 },
+    { started_at: "2026-12-01T21:00:00", focus_minutes: 30 },
+  ];
+  const hours = focusByHour(sessions);
+  assert.equal(hours.length, 24);
+  assert.equal(hours[9], 60.5);
+  assert.equal(hours[21], 30);
+  assert.equal(hours[0], 0);
 });

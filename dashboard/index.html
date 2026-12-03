@@ -31,7 +31,7 @@
 <body>
 <main>
   <h1>Study Focus</h1>
-  <p class="sub">Focus time = minutes at the desk during a study session. Updates every minute.</p>
+  <p class="sub">Focus time = minutes at the desk during a study session. Updates every minute<span id="updated"></span>.</p>
   <p class="notice" id="sample" hidden>Showing sample data. Run the logger with the Arduino to record real sessions.</p>
   <section class="stats">
     <div class="card"><div class="label">Today</div><div class="value" id="today">–</div></div>
@@ -56,6 +56,7 @@ import { focusByDay, focusByWeek, focusByHour, dayKey, studyStreak, personalBest
 
 const res = await fetch("/api/sessions");
 const sessions = await res.json();
+document.getElementById("updated").textContent = ` (last updated ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })})`;
 document.getElementById("sample").hidden = res.headers.get("X-Sample-Data") !== "true";
 if (sessions.length === 0) {
   document.getElementById("sample").insertAdjacentHTML(

@@ -65,5 +65,8 @@ function handle(line) {
     console.log(event.event);
   }
   const session = tracker.handle(event);
+  if (event.event === "boot" && tracker.lostSession) {
+    console.warn("The board restarted during a session, so that session wasn't saved. Check the USB cable.");
+  }
   if (session) saveSession(session);
 }

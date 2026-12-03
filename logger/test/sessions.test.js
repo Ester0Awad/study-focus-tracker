@@ -139,3 +139,12 @@ test("focusByHour adds up focus by the hour a session started", () => {
   assert.equal(hours[21], 30);
   assert.equal(hours[0], 0);
 });
+
+test("a reboot during a session is flagged as a lost session", () => {
+  const t = new SessionTracker();
+  t.handle({ event: "boot" });
+  assert.equal(t.lostSession, false);
+  t.handle({ event: "session_start" });
+  t.handle({ event: "boot" });
+  assert.equal(t.lostSession, true);
+});

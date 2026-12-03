@@ -38,6 +38,7 @@ export class SessionTracker {
         return null;
       case "boot":
         // The board restarted, so any running session was lost.
+        this.lostSession = this.current !== null;
         this.current = null;
         return null;
       case "session_end": {

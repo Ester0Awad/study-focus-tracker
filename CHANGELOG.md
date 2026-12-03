@@ -10,6 +10,11 @@
 - Getting-started messages on the dashboard and in `npm run summary` when there are no sessions yet.
 - CI compiles the Arduino firmware for the Uno; Dependabot keeps dependencies updated.
 - `.editorconfig`, `.nvmrc` and a Requirements section in the README.
+- `DEBUG_DISTANCE` firmware option to print raw sensor readings while tuning.
+- `npm run summary -- --weeks` for totals per week.
+- The logger warns when the board restarts during a session (that session is lost).
+- Dashboard shows when it was last updated, and the date of your best day.
+- A test checks that `sample-events.txt` matches the firmware's event format.
 
 ## 0.2.0 — 2026-11-29
 

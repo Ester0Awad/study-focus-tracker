@@ -54,6 +54,7 @@ lines.on("data", handle); // serialport parser
 function handle(line) {
   const event = parseLine(String(line));
   if (!event) return;
+  if (event.event === "distance") return; // debug readings from DEBUG_DISTANCE
   if (event.event === "status") {
     // Sent every minute during a session: show progress so far.
     const min = (ms) => Math.round((ms ?? 0) / 60000);

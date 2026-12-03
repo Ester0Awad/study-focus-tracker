@@ -22,6 +22,10 @@ const unsigned long MEASURE_INTERVAL_MS = 200;
 // Button
 const unsigned long DEBOUNCE_MS = 50;
 
+// Set to true to print every distance reading ({"event":"distance","cm":..}).
+// Useful for choosing PRESENT_DISTANCE_CM; the logger ignores these events.
+const bool DEBUG_DISTANCE = false;
+
 // LED blink speed while away during a session
 const unsigned long AWAY_BLINK_MS = 500;
 
@@ -130,6 +134,11 @@ void handlePresence(unsigned long now) {
   lastMeasureMs = now;
 
   float cm = readDistanceCm();
+  if (DEBUG_DISTANCE) {
+    Serial.print(F("{\"event\":\"distance\",\"cm\":"));
+    Serial.print(cm, 1);
+    Serial.println(F("}"));
+  }
   bool near = cm > 0 && cm < PRESENT_DISTANCE_CM;
 
   if (near) {

@@ -119,6 +119,7 @@ All settings are constants at the top of `firmware/study_focus_tracker/study_foc
 | `AWAY_CONFIRM_MS` | 5000 | How long you must be gone before you count as away |
 | `STATUS_INTERVAL_MS` | 60000 | How often a `status` event is printed during a session |
 | `AWAY_BLINK_MS` | 500 | How fast the LED blinks while you're away during a session |
+| `DEBUG_DISTANCE` | false | Set to `true` to print every distance reading, to help choose `PRESENT_DISTANCE_CM` |
 
 To pick `PRESENT_DISTANCE_CM`, open the Serial Monitor, sit normally, then lean back and stand up, and watch where the `present`/`away` events switch. Set it a little beyond your normal sitting distance.
 

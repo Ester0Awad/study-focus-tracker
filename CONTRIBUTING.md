@@ -14,6 +14,13 @@ npm start -- --replay sample-events.txt   # feed recorded events through the log
 npm run dashboard                         # http://localhost:5173, uses sample data
 ```
 
+## Working on the firmware
+
+- CI compiles the sketch for the Arduino Uno on every push, so a PR that breaks the build will show a red ✗.
+- To compile locally: `arduino-cli compile --fqbn arduino:avr:uno firmware/study_focus_tracker`
+- Set `DEBUG_DISTANCE = true` to see raw sensor readings in the Serial Monitor.
+- If you add or change an event, update `logger/sample-events.txt` too; a test checks that every line in it is a known event.
+
 ## Project layout
 
 | Folder | What's in it |

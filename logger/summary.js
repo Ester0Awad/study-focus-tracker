@@ -2,8 +2,9 @@
 // Usage: npm run summary              (your sessions, last 7 days)
 //        npm run summary -- --days 14 (a different number of days)
 //        npm run summary -- --sample   (the dashboard's sample data)
+//        npm run summary -- --weeks    (totals per week instead of per day)
 import { existsSync, readFileSync } from "node:fs";
-import { dayKey, focusByDay, focusByHour, personalBests, studyStreak } from "./sessions.js";
+import { dayKey, focusByDay, focusByHour, focusByWeek, personalBests, studyStreak } from "./sessions.js";
 
 const file = process.argv.includes("--sample")
   ? new URL("../dashboard/sample-sessions.json", import.meta.url)
@@ -26,6 +27,15 @@ if (sessions.length === 0) {
   console.log("No sessions recorded yet. Press the button on the tracker to start one!");
   process.exit(0);
 }
+if (process.argv.includes("--weeks")) {
+  const weeks = Object.entries(focusByWeek(sessions)).sort();
+  console.log("Focus per week (starting Monday)\n");
+  for (const [monday, mins] of weeks.slice(-8)) {
+    console.log(`${monday}  ${Math.floor(mins / 60)}h ${String(Math.round(mins % 60)).padStart(2)}m`);
+  }
+  process.exit(0);
+}
+
 const byDay = focusByDay(sessions);
 const end = sessions.length ? new Date(sessions.at(-1).started_at) : new Date();
 const max = Math.max(60, ...Object.values(byDay));

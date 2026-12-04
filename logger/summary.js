@@ -4,11 +4,12 @@
 //        npm run summary -- --sample   (the dashboard's sample data)
 //        npm run summary -- --weeks    (totals per week instead of per day)
 import { existsSync, readFileSync } from "node:fs";
+import { DATA_FILE } from "./storage.js";
 import { dayKey, focusByDay, focusByHour, focusByWeek, personalBests, studyStreak } from "./sessions.js";
 
 const file = process.argv.includes("--sample")
   ? new URL("../dashboard/sample-sessions.json", import.meta.url)
-  : new URL("../data/sessions.json", import.meta.url);
+  : DATA_FILE;
 
 if (!existsSync(file)) {
   console.error("No data/sessions.json yet. Record a session with the logger, or try --sample.");

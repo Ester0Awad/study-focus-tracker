@@ -42,7 +42,7 @@ if (process.argv.includes("--help") || process.argv.includes("-h")) {
   npm start -- <port>                     use a specific serial port (e.g. /dev/tty.usbmodem1101, COM3)
   npm start -- --replay <file>            replay recorded events without hardware
 
-Sessions are saved to data/sessions.json. See also: npm run dashboard, npm run summary.`);
+Sessions are saved to data/sessions.json (set FOCUS_DATA_FILE to change). See also: npm run dashboard, npm run summary.`);
   process.exit(0);
 }
 

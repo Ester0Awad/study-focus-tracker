@@ -109,6 +109,16 @@ npm run summary -- --weeks   # totals per week
 npm run summary -- --sample  # same, using the sample data
 ```
 
+## Where data is saved
+
+Sessions are saved to `data/sessions.json` (not committed to git). To keep them somewhere else, such as a synced folder, set `FOCUS_DATA_FILE`:
+
+```sh
+FOCUS_DATA_FILE=~/Dropbox/study/sessions.json npm start
+```
+
+The dashboard, summary and CSV export read the same variable.
+
 ## Tuning
 
 All settings are constants at the top of `firmware/study_focus_tracker/study_focus_tracker.ino`:

@@ -4,6 +4,7 @@ import { createServer } from "node:http";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { sessionsToCsv } from "./sessions.js";
+import { DATA_FILE } from "./storage.js";
 
 const PORT = process.env.PORT || 5173;
 const root = new URL("../", import.meta.url);
@@ -15,7 +16,7 @@ const files = {
 export const server = createServer((req, res) => {
   // Ignore the query string (?goal=60) when matching paths.
   const path = new URL(req.url, "http://localhost").pathname;
-  const real = new URL("data/sessions.json", root);
+  const real = DATA_FILE;
   const dataFile = existsSync(real) ? real : new URL("dashboard/sample-sessions.json", root);
   if (path === "/api/sessions") {
     res.writeHead(200, { "Content-Type": "application/json", "X-Sample-Data": String(!existsSync(real)) });

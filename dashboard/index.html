@@ -81,7 +81,7 @@ if (longestSession) document.getElementById("longest").textContent = fmt(longest
 if (bestDay) {
   const el = document.getElementById("best-day");
   const date = new Date(`${bestDay.day}T12:00:00`).toLocaleDateString([], { month: "short", day: "numeric" });
-  el.innerHTML = `${fmt(bestDay.minutes)} <span class="label">${date}</span>`;
+  el.innerHTML = `${fmt(bestDay.minutes)}<span class="label" style="display:block;margin-top:4px">${date}</span>`;
 }
 
 // Daily goal can be changed with ?goal=45 in the URL.

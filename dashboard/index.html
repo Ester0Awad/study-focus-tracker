@@ -24,6 +24,7 @@
   @media (max-width: 600px) { .axis { font-size: 22px; } }
   table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   th, td { text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--grid); }
+  td { white-space: nowrap; }
   th { color: var(--muted); font-weight: 500; font-size: 13px; }
   .progress { height: 10px; background: var(--grid); border-radius: 5px; overflow: hidden; margin-top: 8px; }
   .progress > div { height: 100%; background: var(--bar); border-radius: 5px; }
@@ -70,7 +71,12 @@ if (sessions.length === 0) {
 const byDay = focusByDay(sessions);
 const last = sessions.length ? new Date(sessions.at(-1).started_at) : new Date();
 const days = [...Array(14)].map((_, i) => { const d = new Date(last); d.setDate(d.getDate() - 13 + i); return d; });
-const fmt = (m) => m >= 60 ? `${Math.floor(m / 60)}h ${Math.round(m % 60)}m` : `${Math.round(m)}m`;
+// Minutes as "45m", "1h" or "1h 30m".
+const fmt = (m) => {
+  const total = Math.round(m);
+  const h = Math.floor(total / 60), mins = total % 60;
+  return h === 0 ? `${mins}m` : mins === 0 ? `${h}h` : `${h}h ${mins}m`;
+};
 
 document.getElementById("today").textContent = fmt(byDay[dayKey(last)] ?? 0);
 document.getElementById("week").textContent = fmt(days.slice(-7).reduce((s, d) => s + (byDay[dayKey(d)] ?? 0), 0));

@@ -15,6 +15,14 @@
 - The logger warns when the board restarts during a session (that session is lost).
 - Dashboard shows when it was last updated, and the date of your best day.
 - A test checks that `sample-events.txt` matches the firmware's event format.
+- Firmware reports `sensor_error` when the distance sensor gets no echo for 5 seconds (usually a loose wire); the logger explains what to check.
+- `FOCUS_DATA_FILE` to save sessions somewhere else, such as a synced folder.
+- End-to-end tests that run the real logger, summary and CSV export.
+
+### Fixed
+- Recent sessions could show out of order when the data file wasn't sorted.
+- Dashboard on phones: chart labels were too small to read, and the Best day date wrapped awkwardly.
+- Durations show as "1h" instead of "1h 0m".
 
 ## 0.2.0 — 2026-11-29
 

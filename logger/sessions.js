@@ -64,6 +64,11 @@ export class SessionTracker {
   }
 }
 
+/** Sessions sorted oldest first by start time (returns a new array). */
+export function sortByStart(sessions) {
+  return [...sessions].sort((a, b) => new Date(a.started_at) - new Date(b.started_at));
+}
+
 /** Local calendar day of a Date as YYYY-MM-DD. */
 export function dayKey(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;

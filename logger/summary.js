@@ -5,7 +5,7 @@
 //        npm run summary -- --weeks    (totals per week instead of per day)
 import { existsSync, readFileSync } from "node:fs";
 import { DATA_FILE } from "./storage.js";
-import { dayKey, focusByDay, focusByHour, focusByWeek, personalBests, studyStreak } from "./sessions.js";
+import { sortByStart, dayKey, focusByDay, focusByHour, focusByWeek, personalBests, studyStreak } from "./sessions.js";
 
 const file = process.argv.includes("--sample")
   ? new URL("../dashboard/sample-sessions.json", import.meta.url)
@@ -23,7 +23,7 @@ if (!Number.isInteger(numDays) || numDays < 1) {
   process.exit(1);
 }
 
-const sessions = JSON.parse(readFileSync(file, "utf8"));
+const sessions = sortByStart(JSON.parse(readFileSync(file, "utf8")));
 if (sessions.length === 0) {
   console.log("No sessions recorded yet. Press the button on the tracker to start one!");
   process.exit(0);

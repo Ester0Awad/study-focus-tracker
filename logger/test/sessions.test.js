@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseLine, SessionTracker, focusByDay, studyStreak, pickArduinoPort, focusByWeek, personalBests, focusByHour } from "../sessions.js";
+import { parseLine, SessionTracker, focusByDay, studyStreak, pickArduinoPort, focusByWeek, personalBests, focusByHour, sortByStart } from "../sessions.js";
 
 test("parseLine reads JSON events and ignores noise", () => {
   assert.deepEqual(parseLine('{"event":"present","ms":10}\r'), { event: "present", ms: 10 });
@@ -147,4 +147,11 @@ test("a reboot during a session is flagged as a lost session", () => {
   t.handle({ event: "session_start" });
   t.handle({ event: "boot" });
   assert.equal(t.lostSession, true);
+});
+
+test("sortByStart orders sessions oldest first without changing the input", () => {
+  const input = [day("2026-11-23", 1), { started_at: "2026-11-23T11:00:00", focus_minutes: 2 }, day("2026-11-21", 3)];
+  const sorted = sortByStart(input);
+  assert.deepEqual(sorted.map((s) => s.focus_minutes), [3, 2, 1]);
+  assert.equal(input[0].focus_minutes, 1);
 });

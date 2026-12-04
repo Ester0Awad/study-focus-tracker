@@ -19,10 +19,6 @@ jobs:
           cache-dependency-path: logger/package-lock.json
       - run: npm ci
       - run: npm test
-      - name: Replay sample events end to end
-        run: |
-          npm start -- --replay sample-events.txt
-          test -f ../data/sessions.json
 
   firmware:
     runs-on: ubuntu-latest

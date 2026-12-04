@@ -130,6 +130,7 @@ To pick `PRESENT_DISTANCE_CM`, open the Serial Monitor, sit normally, then lean 
 |---|---|
 | Logger says it can't find the port | Close the Arduino IDE's Serial Monitor (only one program can use the port), then check the port name (`ls /dev/tty.usb*` on Mac) and pass it: `npm start -- /dev/tty.usbmodem1101`, or `npm start -- COM3` on Windows. |
 | Serial Monitor shows garbled text | Set the baud rate to **115200**. |
+| Logger prints `sensor_error` | The sensor got no echo for 5 seconds. Check the TRIG (D9) and ECHO (D10) wires and that VCC is on 5V. |
 | It always says `away` | Check TRIG is on D9 and ECHO on D10, and that the sensor faces where you sit. Very soft surfaces like a hoodie can absorb the sound, so try aiming at your chest or face. |
 | The button starts and stops many times | The wire is loose, or it's not wired from D2 to GND. |
 | A session disappeared | Sessions are only saved when they end. If the board resets (USB unplugged) during a session, that session is dropped. |

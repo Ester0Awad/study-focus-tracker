@@ -22,6 +22,10 @@ const unsigned long MEASURE_INTERVAL_MS = 200;
 // Button
 const unsigned long DEBOUNCE_MS = 50;
 
+// After this many readings in a row with no echo, report a sensor_error event
+// (usually a loose TRIG/ECHO wire). 25 readings x 200 ms = 5 seconds.
+const uint8_t NO_ECHO_LIMIT = 25;
+
 // Set to true to print every distance reading ({"event":"distance","cm":..}).
 // Useful for choosing PRESENT_DISTANCE_CM; the logger ignores these events.
 const bool DEBUG_DISTANCE = false;
@@ -43,6 +47,8 @@ unsigned long nearSinceMs = 0;      // 0 = not currently near
 unsigned long farSinceMs = 0;       // 0 = not currently far
 unsigned long lastMeasureMs = 0;
 unsigned long lastStatusMs = 0;
+uint8_t noEchoCount = 0;
+bool sensorErrorReported = false;
 
 int lastButtonReading = HIGH;
 int buttonState = HIGH;
@@ -138,6 +144,16 @@ void handlePresence(unsigned long now) {
     Serial.print(F("{\"event\":\"distance\",\"cm\":"));
     Serial.print(cm, 1);
     Serial.println(F("}"));
+  }
+  if (cm < 0) {
+    if (noEchoCount < NO_ECHO_LIMIT) noEchoCount++;
+    if (noEchoCount == NO_ECHO_LIMIT && !sensorErrorReported) {
+      printEvent("sensor_error");
+      sensorErrorReported = true;
+    }
+  } else {
+    noEchoCount = 0;
+    sensorErrorReported = false;
   }
   bool near = cm > 0 && cm < PRESENT_DISTANCE_CM;
 

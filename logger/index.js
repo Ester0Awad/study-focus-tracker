@@ -59,6 +59,8 @@ function handle(line) {
     // Sent every minute during a session: show progress so far.
     const min = (ms) => Math.round((ms ?? 0) / 60000);
     console.log(`status: ${min(event.focus_ms)} min focus of ${min(event.session_ms)} min`);
+  } else if (event.event === "sensor_error") {
+    console.warn("sensor_error: no echo from the distance sensor for 5 s. Check the TRIG (D9) and ECHO (D10) wires.");
   } else if (event.event === "boot") {
     console.log(`boot (firmware ${event.fw ?? "unknown"})`);
   } else {

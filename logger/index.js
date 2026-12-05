@@ -47,6 +47,16 @@ Sessions are saved to data/sessions.json (set FOCUS_DATA_FILE to change). See al
 }
 
 const tracker = new SessionTracker();
+
+// On Ctrl+C during a session, keep what was recorded so far instead of losing it.
+process.on("SIGINT", () => {
+  const partial = tracker.flush();
+  if (partial) {
+    console.log("\nStopped during a session; saving it as partial.");
+    saveSession(partial);
+  }
+  process.exit(0);
+});
 const lines = await openLines(process.argv.slice(2));
 lines.on("line", handle); // readline interface
 lines.on("data", handle); // serialport parser

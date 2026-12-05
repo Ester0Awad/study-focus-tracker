@@ -171,6 +171,7 @@ const CSV_COLUMNS = [
   "focus_minutes",
   "focus_ratio",
   "away_count",
+  "partial",
 ];
 
 /** Sessions as CSV text (header + one row per session), for spreadsheets. */

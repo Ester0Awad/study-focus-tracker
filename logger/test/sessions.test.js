@@ -61,8 +61,8 @@ test("sessionsToCsv writes a header and one row per session", async () => {
   ]);
   assert.equal(
     csv,
-    "started_at,ended_at,session_minutes,focus_minutes,focus_ratio,away_count\n" +
-      "2026-11-24T20:00:00.000Z,2026-11-24T20:50:00.000Z,50,44.9,0.9,1\n"
+    "started_at,ended_at,session_minutes,focus_minutes,focus_ratio,away_count,partial\n" +
+      "2026-11-24T20:00:00.000Z,2026-11-24T20:50:00.000Z,50,44.9,0.9,1,\n"
   );
 });
 
@@ -170,4 +170,10 @@ test("flush saves a running session as partial, using the latest totals", () => 
 
 test("flush with no running session returns null", () => {
   assert.equal(new SessionTracker().flush(), null);
+});
+
+test("sessionsToCsv marks partial sessions", async () => {
+  const { sessionsToCsv } = await import("../sessions.js");
+  const row = sessionsToCsv([{ started_at: "x", focus_minutes: 1, partial: true }]).split("\n")[1];
+  assert.ok(row.endsWith(",true"), row);
 });

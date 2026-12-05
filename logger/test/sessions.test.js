@@ -155,3 +155,19 @@ test("sortByStart orders sessions oldest first without changing the input", () =
   assert.deepEqual(sorted.map((s) => s.focus_minutes), [3, 2, 1]);
   assert.equal(input[0].focus_minutes, 1);
 });
+
+test("flush saves a running session as partial, using the latest totals", () => {
+  const t = new SessionTracker();
+  t.handle({ event: "session_start", session_ms: 0, focus_ms: 0 }, new Date("2026-12-05T10:00:00"));
+  t.handle({ event: "status", focus_ms: 1500000, session_ms: 1800000 });
+  const s = t.flush(new Date("2026-12-05T10:31:00"));
+  assert.equal(s.partial, true);
+  assert.equal(s.focus_minutes, 25);
+  assert.equal(s.session_minutes, 30);
+  assert.equal("lastTotals" in s, false);
+  assert.equal(t.flush(), null); // nothing left to save
+});
+
+test("flush with no running session returns null", () => {
+  assert.equal(new SessionTracker().flush(), null);
+});

@@ -29,6 +29,10 @@ export class SessionTracker {
   }
 
   handle(event, now = new Date()) {
+    // Every event during a session carries the totals so far; keep the latest.
+    if (this.current && typeof event.session_ms === "number") {
+      this.current.lastTotals = { focus_ms: event.focus_ms, session_ms: event.session_ms };
+    }
     switch (event.event) {
       case "session_start":
         this.current = { started_at: now.toISOString(), away_count: 0 };
@@ -41,26 +45,37 @@ export class SessionTracker {
         this.lostSession = this.current !== null;
         this.current = null;
         return null;
-      case "session_end": {
-        if (!this.current) return null;
-        if (event.session_ms < this.minMinutes * 60000) {
-          this.current = null;
-          return null;
-        }
-        const session = {
-          ...this.current,
-          ended_at: now.toISOString(),
-          session_minutes: round1(event.session_ms / 60000),
-          focus_minutes: round1(event.focus_ms / 60000),
-        };
-        session.focus_ratio =
-          event.session_ms > 0 ? Math.round((event.focus_ms / event.session_ms) * 100) / 100 : 0;
-        this.current = null;
-        return session;
-      }
+      case "session_end":
+        return this.#finish(event, now);
       default:
         return null;
     }
+  }
+
+  /**
+   * Call when the logger is closing (e.g. Ctrl+C) during a session. Returns the
+   * session so far, marked `partial: true`, using the latest totals from the board,
+   * or null if no session is running or it's too short.
+   */
+  flush(now = new Date()) {
+    if (!this.current?.lastTotals) return null;
+    const session = this.#finish(this.current.lastTotals, now);
+    if (session) session.partial = true;
+    return session;
+  }
+
+  #finish({ focus_ms, session_ms }, now) {
+    const current = this.current;
+    this.current = null;
+    if (!current || session_ms < this.minMinutes * 60000) return null;
+    const { lastTotals, ...rest } = current;
+    return {
+      ...rest,
+      ended_at: now.toISOString(),
+      session_minutes: round1(session_ms / 60000),
+      focus_minutes: round1(focus_ms / 60000),
+      focus_ratio: session_ms > 0 ? Math.round((focus_ms / session_ms) * 100) / 100 : 0,
+    };
   }
 }
 

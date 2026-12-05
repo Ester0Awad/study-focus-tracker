@@ -146,7 +146,7 @@ document.getElementById("hours").innerHTML = hours.map((v, h) => {
 // Table
 document.getElementById("rows").innerHTML = sessions.slice(-8).reverse().map((s) => `
   <tr><td>${new Date(s.started_at).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</td>
-  <td>${fmt(s.session_minutes)}</td><td>${fmt(s.focus_minutes)}</td><td>${Math.round(s.focus_ratio * 100)}%</td><td>${s.away_count}</td></tr>`).join("");
+  <td>${fmt(s.session_minutes)}${s.partial ? ' <span class="label" title="The logger was stopped before this session ended">(partial)</span>' : ""}</td><td>${fmt(s.focus_minutes)}</td><td>${Math.round(s.focus_ratio * 100)}%</td><td>${s.away_count}</td></tr>`).join("");
 
 // Refresh every minute so a session that just ended shows up. Skipped while the tab is hidden.
 setInterval(() => {

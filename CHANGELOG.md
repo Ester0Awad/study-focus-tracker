@@ -18,6 +18,7 @@
 - Firmware reports `sensor_error` when the distance sensor gets no echo for 5 seconds (usually a loose wire); the logger explains what to check.
 - `FOCUS_DATA_FILE` to save sessions somewhere else, such as a synced folder.
 - End-to-end tests that run the real logger, summary and CSV export.
+- Stopping the logger with Ctrl+C during a session saves it as *partial* instead of losing it; partial sessions are marked on the dashboard and in the CSV.
 
 ### Fixed
 - Recent sessions could show out of order when the data file wasn't sorted.

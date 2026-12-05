@@ -143,7 +143,7 @@ To pick `PRESENT_DISTANCE_CM`, open the Serial Monitor, sit normally, then lean 
 | Logger prints `sensor_error` | The sensor got no echo for 5 seconds. Check the TRIG (D9) and ECHO (D10) wires and that VCC is on 5V. |
 | It always says `away` | Check TRIG is on D9 and ECHO on D10, and that the sensor faces where you sit. Very soft surfaces like a hoodie can absorb the sound, so try aiming at your chest or face. |
 | The button starts and stops many times | The wire is loose, or it's not wired from D2 to GND. |
-| A session disappeared | Sessions are only saved when they end. If the board resets (USB unplugged) during a session, that session is dropped. |
+| A session disappeared | Sessions are saved when they end. If you stop the logger with Ctrl+C mid-session, it's saved and marked *partial*. If the board resets (USB unplugged) mid-session, that session is lost and the logger prints a warning. |
 
 ## Roadmap
 

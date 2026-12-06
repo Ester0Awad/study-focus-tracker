@@ -135,6 +135,21 @@ void handleButton(unsigned long now) {
   }
 }
 
+// Typing "s" in the Serial Monitor starts/stops a session, same as the button.
+// Handy for testing before the button is wired.
+void handleSerialCommand(unsigned long now) {
+  while (Serial.available() > 0) {
+    char c = Serial.read();
+    if (c == 's' || c == 'S') {
+      if (sessionActive) {
+        endSession(now);
+      } else {
+        startSession(now);
+      }
+    }
+  }
+}
+
 void handlePresence(unsigned long now) {
   if (now - lastMeasureMs < MEASURE_INTERVAL_MS) return;
   lastMeasureMs = now;
@@ -192,6 +207,7 @@ void updateLed(unsigned long now) {
 void loop() {
   unsigned long now = millis();
   handleButton(now);
+  handleSerialCommand(now);
   handlePresence(now);
   updateLed(now);
 

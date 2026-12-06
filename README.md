@@ -4,7 +4,7 @@
 
 A desk device that tracks how long I actually study. An Arduino detects when I'm sitting at my desk, a button starts and stops study sessions, and a web dashboard shows my focus time per day.
 
-![Dashboard showing focus minutes per day](docs/dashboard.jpg)
+![Dashboard with focus stats, streak, weekly goal, focus per day and by hour, and recent sessions (sample data)](docs/dashboard.jpg)
 
 **Why:** I wanted real numbers on my study habits instead of guessing. Timers and apps don't know if I actually stayed at my desk. This does.
 

@@ -18,12 +18,16 @@
 - Firmware reports `sensor_error` when the distance sensor gets no echo for 5 seconds (usually a loose wire); the logger explains what to check.
 - `FOCUS_DATA_FILE` to save sessions somewhere else, such as a synced folder.
 - End-to-end tests that run the real logger, summary and CSV export.
+- Type `s` in the Serial Monitor to start or stop a session (for testing without the button).
+- `npm run summary -- --json` prints stats as JSON.
 - Stopping the logger with Ctrl+C during a session saves it as *partial* instead of losing it; partial sessions are marked on the dashboard and in the CSV.
 
 ### Fixed
 - Recent sessions could show out of order when the data file wasn't sorted.
 - Dashboard on phones: chart labels were too small to read, and the Best day date wrapped awkwardly.
 - Durations show as "1h" instead of "1h 0m".
+- Links were hard to read in dark mode.
+- The README screenshot showed an older version of the dashboard.
 
 ## 0.2.0 — 2026-11-29
 

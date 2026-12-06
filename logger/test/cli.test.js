@@ -30,3 +30,10 @@ test("summary and export-csv read the same file", () => {
 test("--help prints usage", () => {
   assert.match(run("index.js", "--help"), /Usage:/);
 });
+
+test("summary --json prints machine-readable stats", () => {
+  const stats = JSON.parse(run("summary.js", "--json"));
+  assert.equal(stats.sessions, 1);
+  assert.equal(stats.longest_session_minutes, 44.9);
+  assert.equal(typeof stats.focus_by_day, "object");
+});

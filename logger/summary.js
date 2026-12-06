@@ -3,6 +3,7 @@
 //        npm run summary -- --days 14 (a different number of days)
 //        npm run summary -- --sample   (the dashboard's sample data)
 //        npm run summary -- --weeks    (totals per week instead of per day)
+//        npm run summary -- --json     (machine-readable stats for other scripts)
 import { existsSync, readFileSync } from "node:fs";
 import { DATA_FILE } from "./storage.js";
 import { sortByStart, dayKey, focusByDay, focusByHour, focusByWeek, personalBests, studyStreak } from "./sessions.js";
@@ -26,6 +27,21 @@ if (!Number.isInteger(numDays) || numDays < 1) {
 const sessions = sortByStart(JSON.parse(readFileSync(file, "utf8")));
 if (sessions.length === 0) {
   console.log("No sessions recorded yet. Press the button on the tracker to start one!");
+  process.exit(0);
+}
+if (process.argv.includes("--json")) {
+  const last = new Date(sessions.at(-1).started_at);
+  const { longestSession, bestDay } = personalBests(sessions);
+  const json = {
+    sessions: sessions.length,
+    total_focus_minutes: Math.round(sessions.reduce((t, s) => t + s.focus_minutes, 0) * 10) / 10,
+    streak_days: studyStreak(sessions, last),
+    longest_session_minutes: longestSession?.focus_minutes ?? 0,
+    best_day: bestDay,
+    focus_by_day: focusByDay(sessions),
+    focus_by_week: focusByWeek(sessions),
+  };
+  console.log(JSON.stringify(json, null, 2));
   process.exit(0);
 }
 if (process.argv.includes("--weeks")) {

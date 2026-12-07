@@ -20,6 +20,9 @@
 - End-to-end tests that run the real logger, summary and CSV export.
 - Type `s` in the Serial Monitor to start or stop a session (for testing without the button).
 - `npm run summary -- --json` prints stats as JSON.
+- The logger forwards `s` + Enter from its terminal to the board, so you can start/stop sessions without the button or Serial Monitor.
+- The logger prints today's focus time when you stop it.
+- Quick start section in the README, and a dashboard favicon.
 - Stopping the logger with Ctrl+C during a session saves it as *partial* instead of losing it; partial sessions are marked on the dashboard and in the CSV.
 
 ### Fixed

@@ -75,7 +75,7 @@ cd logger
 npm install
 npm test                                  # unit tests, no hardware needed
 npm start -- --replay sample-events.txt   # try it without the Arduino
-npm start                                 # real device, found automatically
+npm start                                 # real device, found automatically; type s + Enter to start/stop a session
 npm start -- /dev/tty.usbmodem1101        # or name the port (macOS: ls /dev/tty.usb*; Windows: COM3)
 ```
 

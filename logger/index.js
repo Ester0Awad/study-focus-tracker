@@ -32,13 +32,18 @@ async function openLines(args) {
     process.exit(1);
   }
   const port = new SerialPort({ path, baudRate: 115200 });
-  console.log(`Listening on ${path}...`);
+  console.log(`Listening on ${path}... (type s + Enter to start/stop a session)`);
+  // Forward "s" typed here to the board, which starts/stops a session like the button.
+  createInterface({ input: process.stdin }).on("line", (line) => {
+    if (line.trim().toLowerCase() === "s") port.write("s");
+  });
   return port.pipe(new ReadlineParser({ delimiter: "\n" }));
 }
 
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
   console.log(`Usage:
   npm start                               find the Arduino automatically
+                                          (then type s + Enter to start/stop a session)
   npm start -- <port>                     use a specific serial port (e.g. /dev/tty.usbmodem1101, COM3)
   npm start -- --replay <file>            replay recorded events without hardware
 

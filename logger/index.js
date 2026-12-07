@@ -7,10 +7,10 @@
 //   npm start -- COM3                       (Windows)
 //   npm start -- --replay sample-events.txt (no hardware: replay recorded lines)
 
-import { appendSession } from "./storage.js";
+import { appendSession, loadSessions } from "./storage.js";
 import { createInterface } from "node:readline";
 import { createReadStream } from "node:fs";
-import { parseLine, pickArduinoPort, SessionTracker } from "./sessions.js";
+import { dayKey, focusByDay, parseLine, pickArduinoPort, SessionTracker } from "./sessions.js";
 
 function saveSession(session) {
   appendSession(session);
@@ -60,6 +60,8 @@ process.on("SIGINT", () => {
     console.log("\nStopped during a session; saving it as partial.");
     saveSession(partial);
   }
+  const today = focusByDay(loadSessions())[dayKey(new Date())] ?? 0;
+  console.log(`\nFocus today: ${Math.round(today)} min. See you next session!`);
   process.exit(0);
 });
 const lines = await openLines(process.argv.slice(2));

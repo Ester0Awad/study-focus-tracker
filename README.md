@@ -8,6 +8,15 @@ A desk device that tracks how long I actually study. An Arduino detects when I'm
 
 **Why:** I wanted real numbers on my study habits instead of guessing. Timers and apps don't know if I actually stayed at my desk. This does.
 
+## Quick start
+
+1. Wire the sensor, button and LED ([diagram](#wiring)) and upload `firmware/study_focus_tracker` from the Arduino IDE.
+2. In a terminal: `cd logger && npm ci && npm start`. It finds the board by itself.
+3. Type `s` + Enter (or press the button) to start a session, study, then do it again to stop.
+4. `npm run dashboard` and open http://localhost:5173.
+
+No hardware yet? `npm start -- --replay sample-events.txt` and `npm run dashboard` work without it.
+
 ## How it works
 
 ```

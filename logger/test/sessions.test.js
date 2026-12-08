@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseLine, SessionTracker, focusByDay, studyStreak, pickArduinoPort, focusByWeek, personalBests, focusByHour, sortByStart } from "../sessions.js";
+import { parseLine, SessionTracker, focusByDay, studyStreak, pickArduinoPort, focusByWeek, personalBests, focusByHour, sortByStart, formatHM } from "../sessions.js";
 
 test("parseLine reads JSON events and ignores noise", () => {
   assert.deepEqual(parseLine('{"event":"present","ms":10}\r'), { event: "present", ms: 10 });
@@ -176,4 +176,10 @@ test("sessionsToCsv marks partial sessions", async () => {
   const { sessionsToCsv } = await import("../sessions.js");
   const row = sessionsToCsv([{ started_at: "x", focus_minutes: 1, partial: true }]).split("\n")[1];
   assert.ok(row.endsWith(",true"), row);
+});
+
+test("formatHM never shows 60 minutes", () => {
+  assert.equal(formatHM(119.7), "2h  0m");
+  assert.equal(formatHM(90), "1h 30m");
+  assert.equal(formatHM(5.4), "0h  5m");
 });

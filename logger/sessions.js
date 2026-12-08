@@ -84,6 +84,12 @@ export function sortByStart(sessions) {
   return [...sessions].sort((a, b) => new Date(a.started_at) - new Date(b.started_at));
 }
 
+/** Minutes as "Xh YYm". Rounds first, so 119.7 minutes is "2h  0m", not "1h 60m". */
+export function formatHM(minutes) {
+  const total = Math.round(minutes);
+  return `${Math.floor(total / 60)}h ${String(total % 60).padStart(2)}m`;
+}
+
 /** Local calendar day of a Date as YYYY-MM-DD. */
 export function dayKey(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;

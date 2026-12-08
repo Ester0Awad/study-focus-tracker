@@ -6,7 +6,7 @@
 //        npm run summary -- --json     (machine-readable stats for other scripts)
 import { existsSync, readFileSync } from "node:fs";
 import { DATA_FILE } from "./storage.js";
-import { sortByStart, dayKey, focusByDay, focusByHour, focusByWeek, personalBests, studyStreak } from "./sessions.js";
+import { formatHM, sortByStart, dayKey, focusByDay, focusByHour, focusByWeek, personalBests, studyStreak } from "./sessions.js";
 
 const file = process.argv.includes("--sample")
   ? new URL("../dashboard/sample-sessions.json", import.meta.url)
@@ -48,7 +48,7 @@ if (process.argv.includes("--weeks")) {
   const weeks = Object.entries(focusByWeek(sessions)).sort();
   console.log("Focus per week (starting Monday)\n");
   for (const [monday, mins] of weeks.slice(-8)) {
-    console.log(`${monday}  ${Math.floor(mins / 60)}h ${String(Math.round(mins % 60)).padStart(2)}m`);
+    console.log(`${monday}  ${formatHM(mins)}`);
   }
   process.exit(0);
 }
@@ -67,7 +67,7 @@ for (let i = numDays - 1; i >= 0; i--) {
   const label = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
   console.log(`${label.padEnd(12)} ${"█".repeat(Math.round((mins / max) * 30)).padEnd(30)} ${Math.round(mins)}m`);
 }
-console.log(`\nTotal: ${Math.floor(total / 60)}h ${Math.round(total % 60)}m`);
+console.log(`\nTotal: ${formatHM(total).replace(/  /, " ")}`);
 console.log(`Streak: ${studyStreak(sessions, end)} days with 30+ minutes`);
 
 const { longestSession, bestDay } = personalBests(sessions);

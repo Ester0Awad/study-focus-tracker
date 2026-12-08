@@ -23,9 +23,12 @@
 - The logger forwards `s` + Enter from its terminal to the board, so you can start/stop sessions without the button or Serial Monitor.
 - The logger prints today's focus time when you stop it.
 - Quick start section in the README, and a dashboard favicon.
+- `npm run summary -- --goal 45` sets the streak goal, like the dashboard's `?goal=`.
 - Stopping the logger with Ctrl+C during a session saves it as *partial* instead of losing it; partial sessions are marked on the dashboard and in the CSV.
 
 ### Fixed
+- `npm run summary` could print times like "1h 60m" because of rounding.
+- `npm run summary` named `data/sessions.json` when the data file was missing, even if `FOCUS_DATA_FILE` pointed elsewhere.
 - Recent sessions could show out of order when the data file wasn't sorted.
 - Dashboard on phones: chart labels were too small to read, and the Best day date wrapped awkwardly.
 - Durations show as "1h" instead of "1h 0m".

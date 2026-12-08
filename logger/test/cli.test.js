@@ -1,7 +1,7 @@
 // End-to-end: run the real command-line tools against a temporary data file.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -42,4 +42,13 @@ test("summary --goal changes the streak goal", () => {
   assert.match(run("summary.js", "--goal", "45"), /Streak: 0 days with 45\+ minutes/);
   assert.match(run("summary.js", "--goal", "40"), /Streak: 1 day with 40\+ minutes/);
   assert.equal(JSON.parse(run("summary.js", "--json", "--goal", "40")).streak_goal_minutes, 40);
+});
+
+test("summary names the missing data file", () => {
+  const missing = join(tmpdir(), "focus-cli-missing", "sessions.json");
+  const result = spawnSync(process.execPath, ["summary.js"], {
+    cwd: dir, encoding: "utf8", env: { ...process.env, FOCUS_DATA_FILE: missing },
+  });
+  assert.equal(result.status, 1);
+  assert.ok(result.stderr.includes(missing));
 });

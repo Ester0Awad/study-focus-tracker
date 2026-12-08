@@ -14,7 +14,7 @@ const file = process.argv.includes("--sample")
   : DATA_FILE;
 
 if (!existsSync(file)) {
-  console.error("No data/sessions.json yet. Record a session with the logger, or try --sample.");
+  console.error(`No sessions file yet (${file}). Record a session with the logger, or try --sample.`);
   process.exit(1);
 }
 

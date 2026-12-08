@@ -166,7 +166,10 @@ To pick `PRESENT_DISTANCE_CM`, open the Serial Monitor, sit normally, then lean 
 - [x] Wiring diagram
 - [ ] Photos and demo video
 - [x] Study streak with a daily goal
-- [ ] Stretch: weekly goals and a small OLED display on the device
+- [x] Weekly goal progress on the dashboard (`?week=`)
+- [x] Start/stop sessions from the laptop, and save partial sessions on Ctrl+C
+- [ ] Test the full setup on real hardware
+- [ ] Stretch: a small OLED display on the device
 
 ## Contributing
 

@@ -4,6 +4,7 @@
 //        npm run summary -- --sample   (the dashboard's sample data)
 //        npm run summary -- --weeks    (totals per week instead of per day)
 //        npm run summary -- --json     (machine-readable stats for other scripts)
+//        npm run summary -- --goal 45  (daily minutes that count toward the streak; default 30)
 import { existsSync, readFileSync } from "node:fs";
 import { DATA_FILE } from "./storage.js";
 import { formatHM, sortByStart, dayKey, focusByDay, focusByHour, focusByWeek, personalBests, studyStreak } from "./sessions.js";
@@ -24,6 +25,13 @@ if (!Number.isInteger(numDays) || numDays < 1) {
   process.exit(1);
 }
 
+const goalArg = process.argv.indexOf("--goal");
+const goal = goalArg === -1 ? 30 : Number(process.argv[goalArg + 1]);
+if (!(goal > 0)) {
+  console.error("--goal needs a number of minutes, e.g. --goal 45");
+  process.exit(1);
+}
+
 const sessions = sortByStart(JSON.parse(readFileSync(file, "utf8")));
 if (sessions.length === 0) {
   console.log("No sessions recorded yet. Press the button on the tracker to start one!");
@@ -35,7 +43,8 @@ if (process.argv.includes("--json")) {
   const json = {
     sessions: sessions.length,
     total_focus_minutes: Math.round(sessions.reduce((t, s) => t + s.focus_minutes, 0) * 10) / 10,
-    streak_days: studyStreak(sessions, last),
+    streak_days: studyStreak(sessions, last, goal),
+    streak_goal_minutes: goal,
     longest_session_minutes: longestSession?.focus_minutes ?? 0,
     best_day: bestDay,
     focus_by_day: focusByDay(sessions),
@@ -68,7 +77,8 @@ for (let i = numDays - 1; i >= 0; i--) {
   console.log(`${label.padEnd(12)} ${"█".repeat(Math.round((mins / max) * 30)).padEnd(30)} ${Math.round(mins)}m`);
 }
 console.log(`\nTotal: ${formatHM(total).replace(/  /, " ")}`);
-console.log(`Streak: ${studyStreak(sessions, end)} days with 30+ minutes`);
+const streak = studyStreak(sessions, end, goal);
+console.log(`Streak: ${streak} ${streak === 1 ? "day" : "days"} with ${goal}+ minutes`);
 
 const { longestSession, bestDay } = personalBests(sessions);
 if (longestSession) {

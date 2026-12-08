@@ -37,3 +37,9 @@ test("summary --json prints machine-readable stats", () => {
   assert.equal(stats.longest_session_minutes, 44.9);
   assert.equal(typeof stats.focus_by_day, "object");
 });
+
+test("summary --goal changes the streak goal", () => {
+  assert.match(run("summary.js", "--goal", "45"), /Streak: 0 days with 45\+ minutes/);
+  assert.match(run("summary.js", "--goal", "40"), /Streak: 1 day with 40\+ minutes/);
+  assert.equal(JSON.parse(run("summary.js", "--json", "--goal", "40")).streak_goal_minutes, 40);
+});

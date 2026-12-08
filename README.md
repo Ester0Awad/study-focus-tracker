@@ -116,6 +116,7 @@ npm run summary              # last 7 days as a text bar chart, total, and strea
 npm run summary -- --days 14 # a longer stretch
 npm run summary -- --weeks   # totals per week
 npm run summary -- --json    # stats as JSON, for other scripts
+npm run summary -- --goal 45 # streak counts days with 45+ minutes (default 30)
 npm run summary -- --sample  # same, using the sample data
 ```
 

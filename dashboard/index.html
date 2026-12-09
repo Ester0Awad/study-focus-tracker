@@ -83,6 +83,18 @@ const fmt = (m) => {
 };
 
 document.getElementById("today").textContent = fmt(byDay[dayKey(last)] ?? 0);
+// If you haven't studied today, say when the last session was, so "0m" doesn't look like lost data.
+if (!isSample && sessions.length && !byDay[dayKey(last)]) {
+  const lastDay = new Date(sessions.at(-1).started_at);
+  lastDay.setHours(0, 0, 0, 0);
+  const startOfToday = new Date(last);
+  startOfToday.setHours(0, 0, 0, 0);
+  const ago = Math.round((startOfToday - lastDay) / 86400000);
+  document.getElementById("today").insertAdjacentHTML(
+    "afterend",
+    `<span class="label" style="display:block;margin-top:4px">Last session ${ago === 1 ? "yesterday" : `${ago} days ago`}</span>`
+  );
+}
 document.getElementById("week").textContent = fmt(days.slice(-7).reduce((s, d) => s + (byDay[dayKey(d)] ?? 0), 0));
 const ratio = sessions.length ? sessions.reduce((s, x) => s + x.focus_ratio, 0) / sessions.length : 0;
 document.getElementById("ratio").textContent = `${Math.round(ratio * 100)}%`;

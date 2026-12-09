@@ -32,18 +32,20 @@ if (!(goal > 0)) {
   process.exit(1);
 }
 
+const isSample = process.argv.includes("--sample");
 const sessions = sortByStart(JSON.parse(readFileSync(file, "utf8")));
 if (sessions.length === 0) {
   console.log("No sessions recorded yet. Press the button on the tracker to start one!");
   process.exit(0);
 }
+// Count back from the real today; the sample data is anchored to its last session.
+const today = isSample ? new Date(sessions.at(-1).started_at) : new Date();
 if (process.argv.includes("--json")) {
-  const last = new Date(sessions.at(-1).started_at);
   const { longestSession, bestDay } = personalBests(sessions);
   const json = {
     sessions: sessions.length,
     total_focus_minutes: Math.round(sessions.reduce((t, s) => t + s.focus_minutes, 0) * 10) / 10,
-    streak_days: studyStreak(sessions, last, goal),
+    streak_days: studyStreak(sessions, today, goal),
     streak_goal_minutes: goal,
     longest_session_minutes: longestSession?.focus_minutes ?? 0,
     best_day: bestDay,
@@ -63,7 +65,7 @@ if (process.argv.includes("--weeks")) {
 }
 
 const byDay = focusByDay(sessions);
-const end = sessions.length ? new Date(sessions.at(-1).started_at) : new Date();
+const end = today;
 const max = Math.max(60, ...Object.values(byDay));
 
 let total = 0;

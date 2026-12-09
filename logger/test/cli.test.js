@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -51,4 +51,19 @@ test("summary names the missing data file", () => {
   });
   assert.equal(result.status, 1);
   assert.ok(result.stderr.includes(missing));
+});
+
+test("summary counts from today, so old sessions don't keep a streak alive", () => {
+  const oldFile = join(mkdtempSync(join(tmpdir(), "focus-cli-old-")), "sessions.json");
+  const start = new Date();
+  start.setDate(start.getDate() - 3);
+  start.setHours(15, 0, 0, 0);
+  const end = new Date(start.getTime() + 50 * 60000);
+  writeFileSync(oldFile, JSON.stringify([{ started_at: start.toISOString(), ended_at: end.toISOString(),
+    session_minutes: 50, focus_minutes: 45, focus_ratio: 0.9, away_count: 0 }]));
+  const out = execFileSync(process.execPath, ["summary.js", "--days", "2"], {
+    cwd: dir, encoding: "utf8", env: { ...process.env, FOCUS_DATA_FILE: oldFile },
+  });
+  assert.match(out, /Total: 0h 0m/);
+  assert.match(out, /Streak: 0 days/);
 });

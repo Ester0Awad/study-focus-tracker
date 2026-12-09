@@ -13,4 +13,4 @@ if (!existsSync(json)) {
 }
 const sessions = JSON.parse(readFileSync(json, "utf8"));
 writeFileSync(csv, sessionsToCsv(sessions));
-console.log(`Wrote ${sessions.length} sessions to ${csv}`);
+console.log(`Wrote ${sessions.length} ${sessions.length === 1 ? "session" : "sessions"} to ${csv}`);

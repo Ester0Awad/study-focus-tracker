@@ -62,7 +62,8 @@ import { sortByStart, focusByDay, focusByWeek, focusByHour, dayKey, studyStreak,
 const res = await fetch("/api/sessions");
 const sessions = sortByStart(await res.json());
 document.getElementById("updated").textContent = ` (last updated ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })})`;
-document.getElementById("sample").hidden = res.headers.get("X-Sample-Data") !== "true";
+const isSample = res.headers.get("X-Sample-Data") === "true";
+document.getElementById("sample").hidden = !isSample;
 if (sessions.length === 0) {
   document.getElementById("sample").insertAdjacentHTML(
     "afterend",
@@ -71,7 +72,8 @@ if (sessions.length === 0) {
 }
 
 const byDay = focusByDay(sessions);
-const last = sessions.length ? new Date(sessions.at(-1).started_at) : new Date();
+// "Today" is the real today for your data; the sample data is anchored to its last session.
+const last = isSample && sessions.length ? new Date(sessions.at(-1).started_at) : new Date();
 const days = [...Array(14)].map((_, i) => { const d = new Date(last); d.setDate(d.getDate() - 13 + i); return d; });
 // Minutes as "45m", "1h" or "1h 30m".
 const fmt = (m) => {

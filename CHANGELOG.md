@@ -24,9 +24,12 @@
 - The logger prints today's focus time when you stop it.
 - Quick start section in the README, and a dashboard favicon.
 - `npm run summary -- --goal 45` sets the streak goal, like the dashboard's `?goal=`.
+- Dashboard shows "Last session N days ago" under Today when you haven't studied yet today.
 - Stopping the logger with Ctrl+C during a session saves it as *partial* instead of losing it; partial sessions are marked on the dashboard and in the CSV.
 
 ### Fixed
+- Dashboard and `npm run summary` treated the day of your last session as "today", so Today showed old minutes and the streak never reset after a missed day. They now use the real date (the sample data still uses its own dates).
+- CSV export said "1 sessions".
 - `npm run summary` could print times like "1h 60m" because of rounding.
 - `npm run summary` named `data/sessions.json` when the data file was missing, even if `FOCUS_DATA_FILE` pointed elsewhere.
 - Recent sessions could show out of order when the data file wasn't sorted.

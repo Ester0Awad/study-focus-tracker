@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-10)
 
 ### Added
+- `npm run summary` starts with today's focus, and the logger shows your streak when it exits.
 - LED blinks while you're away during a session (on = focusing, off = no session).
 - The board reports its firmware version on boot; the logger prints it.
 - Focus by hour of day: a chart on the dashboard and "best time to study" in `npm run summary`.
@@ -28,6 +29,7 @@
 - Stopping the logger with Ctrl+C during a session saves it as *partial* instead of losing it; partial sessions are marked on the dashboard and in the CSV.
 
 ### Fixed
+- The dashboard server crashed on a broken data file when downloading the CSV; it now returns an error.
 - Dashboard and `npm run summary` treated the day of your last session as "today", so Today showed old minutes and the streak never reset after a missed day. They now use the real date (the sample data still uses its own dates).
 - CSV export said "1 sessions".
 - `npm run summary` could print times like "1h 60m" because of rounding.

@@ -23,11 +23,19 @@ export const server = createServer((req, res) => {
     return res.end(readFileSync(dataFile));
   }
   if (path === "/api/sessions.csv") {
+    let csv;
+    try {
+      csv = sessionsToCsv(JSON.parse(readFileSync(dataFile, "utf8")));
+    } catch {
+      // A half-written or hand-edited file shouldn't crash the server.
+      res.writeHead(500, { "Content-Type": "text/plain" });
+      return res.end(`Couldn't read ${real}. Check that it's valid JSON.`);
+    }
     res.writeHead(200, {
       "Content-Type": "text/csv; charset=utf-8",
       "Content-Disposition": 'attachment; filename="study-sessions.csv"',
     });
-    return res.end(sessionsToCsv(JSON.parse(readFileSync(dataFile, "utf8"))));
+    return res.end(csv);
   }
   const match = files[path];
   if (!match) {

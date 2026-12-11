@@ -21,7 +21,9 @@ test("logger --replay saves the sample session", () => {
 });
 
 test("summary and export-csv read the same file", () => {
-  assert.match(run("summary.js"), /Longest session: 45m focus/);
+  const summary = run("summary.js");
+  assert.match(summary, /Longest session: 45m focus/);
+  assert.match(summary, /Today: 45m focus/);
   assert.match(run("export-csv.js"), /Wrote 1 session to /);
   const csv = readFileSync(dataFile.replace(/\.json$/, ".csv"), "utf8");
   assert.equal(csv.trim().split("\n").length, 2);

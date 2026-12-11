@@ -69,6 +69,7 @@ const end = today;
 const max = Math.max(60, ...Object.values(byDay));
 
 let total = 0;
+console.log(`Today: ${Math.round(byDay[dayKey(today)] ?? 0)}m focus\n`);
 console.log(`Focus minutes, last ${numDays} days\n`);
 for (let i = numDays - 1; i >= 0; i--) {
   const d = new Date(end);

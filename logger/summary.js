@@ -33,7 +33,14 @@ if (!(goal > 0)) {
 }
 
 const isSample = process.argv.includes("--sample");
-const sessions = sortByStart(JSON.parse(readFileSync(file, "utf8")));
+let parsed;
+try {
+  parsed = JSON.parse(readFileSync(file, "utf8"));
+} catch {
+  console.error(`Couldn't read ${file}. Check that it's valid JSON.`);
+  process.exit(1);
+}
+const sessions = sortByStart(parsed);
 if (sessions.length === 0) {
   console.log("No sessions recorded yet. Press the button on the tracker to start one!");
   process.exit(0);

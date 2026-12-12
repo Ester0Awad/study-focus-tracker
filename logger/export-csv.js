@@ -11,6 +11,12 @@ if (!existsSync(json)) {
   console.error(`No sessions file yet (${json}). Record a session with the logger first.`);
   process.exit(1);
 }
-const sessions = JSON.parse(readFileSync(json, "utf8"));
+let sessions;
+try {
+  sessions = JSON.parse(readFileSync(json, "utf8"));
+} catch {
+  console.error(`Couldn't read ${json}. Check that it's valid JSON.`);
+  process.exit(1);
+}
 writeFileSync(csv, sessionsToCsv(sessions));
 console.log(`Wrote ${sessions.length} ${sessions.length === 1 ? "session" : "sessions"} to ${csv}`);

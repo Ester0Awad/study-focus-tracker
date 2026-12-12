@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- `npm run summary` and `npm run export-csv` print a clear message instead of a stack trace when the data file isn't valid JSON.
+
 ## 0.3.0 (2026-12-10)
 
 ### Added

@@ -69,3 +69,15 @@ test("summary counts from today, so old sessions don't keep a streak alive", () 
   assert.match(out, /Total: 0h 0m/);
   assert.match(out, /Streak: 0 days/);
 });
+
+test("summary and export-csv explain a broken data file instead of crashing", () => {
+  const bad = join(mkdtempSync(join(tmpdir(), "focus-cli-bad-")), "sessions.json");
+  writeFileSync(bad, "[{ not json");
+  for (const script of ["summary.js", "export-csv.js"]) {
+    const result = spawnSync(process.execPath, [script], {
+      cwd: dir, encoding: "utf8", env: { ...process.env, FOCUS_DATA_FILE: bad },
+    });
+    assert.equal(result.status, 1, script);
+    assert.match(result.stderr, /valid JSON/, script);
+  }
+});

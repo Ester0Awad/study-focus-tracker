@@ -158,6 +158,7 @@ To pick `PRESENT_DISTANCE_CM`, open the Serial Monitor, sit normally, then lean 
 | The button doesn't do anything | Test without it: type `s` and press Enter in the Serial Monitor to start or stop a session. If that works, check the button's wires (D2 and GND). |
 | The button starts and stops many times | The wire is loose, or it's not wired from D2 to GND. |
 | A session disappeared | Sessions are saved when they end. If you stop the logger with Ctrl+C mid-session, it's saved and marked *partial*. If the board resets (USB unplugged) mid-session, that session is lost and the logger prints a warning. |
+| Summary or CSV export says "Couldn't read …" | The data file (`data/sessions.json`, or your `FOCUS_DATA_FILE`) isn't a valid list of sessions, usually after a hand edit. Fix or delete it. The logger itself moves a broken file aside to `sessions.json.bad-<time>` and starts a new one. |
 
 ## Roadmap
 

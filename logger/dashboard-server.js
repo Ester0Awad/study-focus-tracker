@@ -25,7 +25,9 @@ export const server = createServer((req, res) => {
   if (path === "/api/sessions.csv") {
     let csv;
     try {
-      csv = sessionsToCsv(JSON.parse(readFileSync(dataFile, "utf8")));
+      const sessions = JSON.parse(readFileSync(dataFile, "utf8"));
+      if (!Array.isArray(sessions)) throw new Error("not a list");
+      csv = sessionsToCsv(sessions);
     } catch {
       // A half-written or hand-edited file shouldn't crash the server.
       res.writeHead(500, { "Content-Type": "text/plain" });

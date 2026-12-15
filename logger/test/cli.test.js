@@ -81,3 +81,16 @@ test("summary and export-csv explain a broken data file instead of crashing", ()
     assert.match(result.stderr, /valid JSON/, script);
   }
 });
+
+test("summary and export-csv reject a data file that isn't a list of sessions", () => {
+  const bad = join(mkdtempSync(join(tmpdir(), "focus-cli-obj-")), "sessions.json");
+  writeFileSync(bad, "{}");
+  for (const script of ["summary.js", "export-csv.js"]) {
+    const result = spawnSync(process.execPath, [script], {
+      cwd: dir, encoding: "utf8", env: { ...process.env, FOCUS_DATA_FILE: bad },
+    });
+    assert.equal(result.status, 1, script);
+    assert.match(result.stderr, /Couldn't read/, script);
+    assert.doesNotMatch(result.stderr, /^\s+at /m, script);
+  }
+});

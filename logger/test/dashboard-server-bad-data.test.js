@@ -20,3 +20,10 @@ test("CSV download of a broken data file is a 500, and the server keeps running"
   assert.match(await res.text(), /valid JSON/);
   assert.equal((await fetch(base + "/")).status, 200);
 });
+
+test("CSV download is a 500 when the data file isn't a list of sessions", async () => {
+  writeFileSync(file, "{}");
+  const res = await fetch(base + "/api/sessions.csv");
+  assert.equal(res.status, 500);
+  assert.match(await res.text(), /Couldn't read/);
+});

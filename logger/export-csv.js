@@ -14,6 +14,7 @@ if (!existsSync(json)) {
 let sessions;
 try {
   sessions = JSON.parse(readFileSync(json, "utf8"));
+  if (!Array.isArray(sessions)) throw new Error("not a list");
 } catch {
   console.error(`Couldn't read ${json}. Check that it's valid JSON.`);
   process.exit(1);

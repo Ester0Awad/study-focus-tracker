@@ -36,6 +36,7 @@ const isSample = process.argv.includes("--sample");
 let parsed;
 try {
   parsed = JSON.parse(readFileSync(file, "utf8"));
+  if (!Array.isArray(parsed)) throw new Error("not a list");
 } catch {
   console.error(`Couldn't read ${file}. Check that it's valid JSON.`);
   process.exit(1);

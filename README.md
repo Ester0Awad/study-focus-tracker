@@ -120,6 +120,7 @@ npm run summary -- --weeks   # totals per week
 npm run summary -- --json    # stats as JSON, for other scripts
 npm run summary -- --goal 45 # streak counts days with 45+ minutes (default 30)
 npm run summary -- --sample  # same, using the sample data
+npm run summary -- --help    # list all options
 ```
 
 ## Where data is saved

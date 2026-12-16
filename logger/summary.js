@@ -9,6 +9,18 @@ import { existsSync, readFileSync } from "node:fs";
 import { DATA_FILE } from "./storage.js";
 import { formatHM, sortByStart, dayKey, focusByDay, focusByHour, focusByWeek, personalBests, studyStreak } from "./sessions.js";
 
+if (process.argv.includes("--help") || process.argv.includes("-h")) {
+  console.log(`Usage: npm run summary -- [options]
+
+  --days N    show the last N days (default 7)
+  --weeks     totals per week instead of per day
+  --goal N    daily minutes that count toward the streak (default 30)
+  --sample    use the dashboard's sample data
+  --json      print stats as JSON
+  --help      show this help`);
+  process.exit(0);
+}
+
 const file = process.argv.includes("--sample")
   ? new URL("../dashboard/sample-sessions.json", import.meta.url)
   : DATA_FILE;

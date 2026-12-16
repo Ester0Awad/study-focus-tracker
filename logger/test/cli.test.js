@@ -94,3 +94,11 @@ test("summary and export-csv reject a data file that isn't a list of sessions", 
     assert.doesNotMatch(result.stderr, /^\s+at /m, script);
   }
 });
+
+test("summary --help lists the options and exits 0", () => {
+  const result = spawnSync(process.execPath, ["summary.js", "--help"], { cwd: dir, encoding: "utf8" });
+  assert.equal(result.status, 0);
+  for (const flag of ["--days", "--weeks", "--goal", "--sample", "--json"]) {
+    assert.match(result.stdout, new RegExp(flag));
+  }
+});

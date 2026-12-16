@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- `npm run summary -- --help` lists its options.
 - README troubleshooting entry for the "Couldn't read …" message.
 
 ### Fixed

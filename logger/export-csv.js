@@ -1,11 +1,17 @@
 // Writes data/sessions.csv from data/sessions.json so sessions can be opened
 // in Excel / Google Sheets.  Usage: npm run export-csv
+//                                     npm run export-csv -- --out ~/Desktop/focus.csv
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { sessionsToCsv } from "./sessions.js";
 import { DATA_FILE } from "./storage.js";
 
 const json = DATA_FILE;
-const csv = DATA_FILE.replace(/\.json$/, "") + ".csv";
+const outArg = process.argv.indexOf("--out");
+if (outArg !== -1 && !process.argv[outArg + 1]) {
+  console.error("--out needs a file name, e.g. --out focus.csv");
+  process.exit(1);
+}
+const csv = outArg === -1 ? DATA_FILE.replace(/\.json$/, "") + ".csv" : process.argv[outArg + 1];
 
 if (!existsSync(json)) {
   console.error(`No sessions file yet (${json}). Record a session with the logger first.`);

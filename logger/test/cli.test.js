@@ -102,3 +102,14 @@ test("summary --help lists the options and exits 0", () => {
     assert.match(result.stdout, new RegExp(flag));
   }
 });
+
+test("export-csv --out writes to the chosen file", () => {
+  const out = join(mkdtempSync(join(tmpdir(), "focus-out-")), "mine.csv");
+  assert.match(run("export-csv.js", "--out", out), /Wrote 1 session to .*mine\.csv/);
+  assert.equal(readFileSync(out, "utf8").trim().split("\n").length, 2);
+  const missing = spawnSync(process.execPath, ["export-csv.js", "--out"], {
+    cwd: dir, encoding: "utf8", env: { ...process.env, FOCUS_DATA_FILE: dataFile },
+  });
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /--out needs a file name/);
+});

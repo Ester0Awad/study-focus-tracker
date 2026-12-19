@@ -51,6 +51,13 @@ export const server = createServer((req, res) => {
 
 // Start listening only when run directly (tests import `server` instead).
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  if (process.argv.includes("--help") || process.argv.includes("-h")) {
+    console.log(`Usage: npm run dashboard -- [options]
+
+  --port N    serve on port N instead of 5173 (or set PORT)
+  --help      show this help`);
+    process.exit(0);
+  }
   if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
     console.error("--port needs a number from 1 to 65535, e.g. --port 8080");
     process.exit(1);

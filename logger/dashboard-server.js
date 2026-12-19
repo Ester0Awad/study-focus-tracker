@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 import { sessionsToCsv } from "./sessions.js";
 import { DATA_FILE } from "./storage.js";
 
-const PORT = process.env.PORT || 5173;
+const portArg = process.argv.indexOf("--port");
+const PORT = Number(portArg === -1 ? process.env.PORT || 5173 : process.argv[portArg + 1]);
 const root = new URL("../", import.meta.url);
 const files = {
   "/": ["dashboard/index.html", "text/html"],
@@ -50,5 +51,9 @@ export const server = createServer((req, res) => {
 
 // Start listening only when run directly (tests import `server` instead).
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
+    console.error("--port needs a number from 1 to 65535, e.g. --port 8080");
+    process.exit(1);
+  }
   server.listen(PORT, () => console.log(`Dashboard: http://localhost:${PORT}`));
 }

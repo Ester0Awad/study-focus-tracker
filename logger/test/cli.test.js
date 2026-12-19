@@ -113,3 +113,27 @@ test("export-csv --out writes to the chosen file", () => {
   assert.equal(missing.status, 1);
   assert.match(missing.stderr, /--out needs a file name/);
 });
+
+test("dashboard server: --help, --port validation, and --port serves the page", async () => {
+  const help = spawnSync(process.execPath, ["dashboard-server.js", "--help"], { cwd: dir, encoding: "utf8", timeout: 5000 });
+  assert.equal(help.status, 0);
+  assert.match(help.stdout, /--port N/);
+  const bad = spawnSync(process.execPath, ["dashboard-server.js", "--port", "abc"], { cwd: dir, encoding: "utf8", timeout: 5000 });
+  assert.equal(bad.status, 1);
+  assert.match(bad.stderr, /--port needs a number/);
+
+  const { spawn } = await import("node:child_process");
+  const port = 20000 + Math.floor(Math.random() * 20000);
+  const child = spawn(process.execPath, ["dashboard-server.js", "--port", String(port)], {
+    cwd: dir, env: { ...process.env, FOCUS_DATA_FILE: dataFile },
+  });
+  try {
+    await new Promise((resolve, reject) => {
+      child.stdout.on("data", (d) => String(d).includes(`localhost:${port}`) && resolve());
+      child.on("exit", () => reject(new Error("server exited early")));
+    });
+    assert.equal((await fetch(`http://localhost:${port}/`)).status, 200);
+  } finally {
+    child.kill();
+  }
+});

@@ -55,5 +55,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.error("--port needs a number from 1 to 65535, e.g. --port 8080");
     process.exit(1);
   }
+  server.on("error", (err) => {
+    if (err.code !== "EADDRINUSE") throw err;
+    console.error(`Port ${PORT} is already in use (is the dashboard already running?). Try: npm run dashboard -- --port ${PORT + 1}`);
+    process.exit(1);
+  });
   server.listen(PORT, () => console.log(`Dashboard: http://localhost:${PORT}`));
 }

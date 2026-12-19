@@ -101,6 +101,7 @@ To open your sessions in Excel or Google Sheets, run `npm run export-csv`, which
 ```sh
 cd logger
 npm run dashboard   # then open http://localhost:5173
+npm run dashboard -- --port 8080   # if 5173 is taken (--help lists options)
 ```
 
 Shows today's focus time, the last 7 days, the average focus ratio, your study streak, a chart of focus minutes per day, and recent sessions. Until you've recorded real sessions it shows sample data (`dashboard/sample-sessions.json`).

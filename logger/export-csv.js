@@ -5,6 +5,16 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { sessionsToCsv } from "./sessions.js";
 import { DATA_FILE } from "./storage.js";
 
+if (process.argv.includes("--help") || process.argv.includes("-h")) {
+  console.log(`Usage: npm run export-csv -- [options]
+
+Writes your sessions as a CSV file you can open in Excel or Google Sheets.
+
+  --out FILE  where to save it (default: next to sessions.json, as sessions.csv)
+  --help      show this help`);
+  process.exit(0);
+}
+
 const json = DATA_FILE;
 const outArg = process.argv.indexOf("--out");
 if (outArg !== -1 && !process.argv[outArg + 1]) {

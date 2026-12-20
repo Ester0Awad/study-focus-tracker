@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -136,4 +136,14 @@ test("dashboard server: --help, --port validation, and --port serves the page", 
   } finally {
     child.kill();
   }
+});
+
+test("export-csv --help explains --out, exits 0 and writes nothing", () => {
+  const missing = join(mkdtempSync(join(tmpdir(), "focus-help-")), "sessions.json");
+  const result = spawnSync(process.execPath, ["export-csv.js", "--help"], {
+    cwd: dir, encoding: "utf8", timeout: 5000, env: { ...process.env, FOCUS_DATA_FILE: missing },
+  });
+  assert.equal(result.status, 0);
+  assert.match(result.stdout, /--out FILE/);
+  assert.equal(existsSync(missing.replace(/\.json$/, ".csv")), false);
 });

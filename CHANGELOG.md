@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- `npm run export-csv -- --help` lists its options.
 - `npm run dashboard -- --port N` and `--help`; a clear message when the port is already in use.
 - `npm run export-csv -- --out <file>` saves the CSV wherever you choose.
 - `npm run summary -- --help` lists its options.

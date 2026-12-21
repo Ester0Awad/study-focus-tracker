@@ -147,3 +147,9 @@ test("export-csv --help explains --out, exits 0 and writes nothing", () => {
   assert.match(result.stdout, /--out FILE/);
   assert.equal(existsSync(missing.replace(/\.json$/, ".csv")), false);
 });
+
+test("summary --json includes today's date and focus minutes", () => {
+  const stats = JSON.parse(run("summary.js", "--sample", "--json"));
+  assert.match(stats.today, /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(stats.today_focus_minutes, stats.focus_by_day[stats.today] ?? 0);
+});

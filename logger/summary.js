@@ -64,6 +64,8 @@ if (process.argv.includes("--json")) {
   const { longestSession, bestDay } = personalBests(sessions);
   const json = {
     sessions: sessions.length,
+    today: dayKey(today),
+    today_focus_minutes: Math.round((focusByDay(sessions)[dayKey(today)] ?? 0) * 10) / 10,
     total_focus_minutes: Math.round(sessions.reduce((t, s) => t + s.focus_minutes, 0) * 10) / 10,
     streak_days: studyStreak(sessions, today, goal),
     streak_goal_minutes: goal,

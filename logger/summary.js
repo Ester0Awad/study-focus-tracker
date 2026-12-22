@@ -6,6 +6,7 @@
 //        npm run summary -- --json     (machine-readable stats for other scripts)
 //        npm run summary -- --goal 45  (daily minutes that count toward the streak; default 30)
 import { existsSync, readFileSync } from "node:fs";
+import { unknownOption } from "./args.js";
 import { DATA_FILE } from "./storage.js";
 import { formatHM, sortByStart, dayKey, focusByDay, focusByHour, focusByWeek, personalBests, studyStreak } from "./sessions.js";
 
@@ -19,6 +20,15 @@ if (process.argv.includes("--help") || process.argv.includes("-h")) {
   --json      print stats as JSON
   --help      show this help`);
   process.exit(0);
+}
+
+const unknown = unknownOption(process.argv.slice(2), {
+  flags: ["--weeks", "--sample", "--json"],
+  withValue: ["--days", "--goal"],
+});
+if (unknown !== undefined) {
+  console.error(`Unknown option: ${unknown}. Run npm run summary -- --help to see the options.`);
+  process.exit(1);
 }
 
 const file = process.argv.includes("--sample")

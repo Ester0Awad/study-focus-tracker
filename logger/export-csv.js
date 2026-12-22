@@ -3,6 +3,7 @@
 //                                     npm run export-csv -- --out ~/Desktop/focus.csv
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { sessionsToCsv } from "./sessions.js";
+import { unknownOption } from "./args.js";
 import { DATA_FILE } from "./storage.js";
 
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
@@ -13,6 +14,15 @@ Writes your sessions as a CSV file you can open in Excel or Google Sheets.
   --out FILE  where to save it (default: next to sessions.json, as sessions.csv)
   --help      show this help`);
   process.exit(0);
+}
+
+const unknown = unknownOption(process.argv.slice(2), {
+  flags: [],
+  withValue: ["--out"],
+});
+if (unknown !== undefined) {
+  console.error(`Unknown option: ${unknown}. Run npm run export-csv -- --help to see the options.`);
+  process.exit(1);
 }
 
 const json = DATA_FILE;

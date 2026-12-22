@@ -153,3 +153,14 @@ test("summary --json includes today's date and focus minutes", () => {
   assert.match(stats.today, /^\d{4}-\d{2}-\d{2}$/);
   assert.equal(stats.today_focus_minutes, stats.focus_by_day[stats.today] ?? 0);
 });
+
+test("summary and export-csv report a mistyped option instead of ignoring it", () => {
+  for (const args of [["summary.js", "--dayz", "3"], ["export-csv.js", "--output", "x.csv"]]) {
+    const result = spawnSync(process.execPath, args, {
+      cwd: dir, encoding: "utf8", timeout: 5000, env: { ...process.env, FOCUS_DATA_FILE: dataFile },
+    });
+    assert.equal(result.status, 1, args[0]);
+    assert.match(result.stderr, new RegExp(`Unknown option: ${args[1]}`));
+  }
+  assert.match(run("summary.js", "--days", "3", "--goal", "45"), /last 3 days/);
+});

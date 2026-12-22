@@ -11,6 +11,7 @@
 - README troubleshooting entry for the "Couldn't read …" message.
 
 ### Fixed
+- `npm run summary` and `npm run export-csv` report a mistyped option instead of silently ignoring it.
 - `npm run summary` and `npm run export-csv` print a clear message instead of a stack trace when the data file isn't valid JSON or isn't a list of sessions.
 - The dashboard's CSV download returns an error instead of stopping the server when the data file is broken.
 

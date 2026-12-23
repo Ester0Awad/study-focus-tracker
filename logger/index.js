@@ -9,7 +9,7 @@
 
 import { appendSession, loadSessions } from "./storage.js";
 import { createInterface } from "node:readline";
-import { createReadStream } from "node:fs";
+import { createReadStream, existsSync } from "node:fs";
 import { dayKey, focusByDay, parseLine, pickArduinoPort, SessionTracker, studyStreak } from "./sessions.js";
 
 function saveSession(session) {
@@ -21,6 +21,14 @@ function saveSession(session) {
 
 async function openLines(args) {
   if (args[0] === "--replay") {
+    if (!args[1]) {
+      console.error("--replay needs a file, e.g. --replay sample-events.txt");
+      process.exit(1);
+    }
+    if (!existsSync(args[1])) {
+      console.error(`Can't find ${args[1]}. Check the file name, or try: npm start -- --replay sample-events.txt`);
+      process.exit(1);
+    }
     return createInterface({ input: createReadStream(args[1]) });
   }
   const { SerialPort } = await import("serialport");

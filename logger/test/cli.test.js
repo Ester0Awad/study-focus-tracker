@@ -164,3 +164,18 @@ test("summary and export-csv report a mistyped option instead of ignoring it", (
   }
   assert.match(run("summary.js", "--days", "3", "--goal", "45"), /last 3 days/);
 });
+
+test("logger --replay and the dashboard explain bad arguments instead of crashing or ignoring them", () => {
+  for (const [args, message] of [
+    [["index.js", "--replay"], /--replay needs a file/],
+    [["index.js", "--replay", "nope.txt"], /Can't find nope\.txt/],
+    [["dashboard-server.js", "--prot", "8080"], /Unknown option: --prot/],
+  ]) {
+    const result = spawnSync(process.execPath, args, {
+      cwd: dir, encoding: "utf8", timeout: 5000, env: { ...process.env, FOCUS_DATA_FILE: dataFile },
+    });
+    assert.equal(result.status, 1, args.join(" "));
+    assert.match(result.stderr, message);
+    assert.doesNotMatch(result.stderr, /^\s+at /m);
+  }
+});

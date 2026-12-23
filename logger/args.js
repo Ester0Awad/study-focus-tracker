@@ -1,4 +1,4 @@
-// Command-line option checks shared by the summary and CSV export scripts.
+// Command-line option checks shared by the summary, CSV export and dashboard scripts.
 
 /**
  * Find the first option that isn't in `flags` or `withValue`, or undefined if all are known.

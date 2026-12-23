@@ -3,6 +3,7 @@
 import { createServer } from "node:http";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { unknownOption } from "./args.js";
 import { sessionsToCsv } from "./sessions.js";
 import { DATA_FILE } from "./storage.js";
 
@@ -57,6 +58,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   --port N    serve on port N instead of 5173 (or set PORT)
   --help      show this help`);
     process.exit(0);
+  }
+  const unknown = unknownOption(process.argv.slice(2), { withValue: ["--port"] });
+  if (unknown !== undefined) {
+    console.error(`Unknown option: ${unknown}. Run npm run dashboard -- --help to see the options.`);
+    process.exit(1);
   }
   if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
     console.error("--port needs a number from 1 to 65535, e.g. --port 8080");

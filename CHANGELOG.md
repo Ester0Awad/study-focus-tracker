@@ -11,6 +11,8 @@
 - README troubleshooting entry for the "Couldn't read …" message.
 
 ### Fixed
+- `npm run summary -- --json` prints JSON (with zeros) when there are no sessions in the file yet, instead of a text message.
+- `npm run export-csv -- --out` prints a clear message instead of a stack trace when the folder doesn't exist or the path is a folder.
 - `npm run summary`, `npm run export-csv` and `npm run dashboard` report a mistyped option instead of silently ignoring it.
 - `npm start -- --replay` prints a clear message instead of a stack trace when the file is missing or not given.
 - `npm run summary` and `npm run export-csv` print a clear message instead of a stack trace when the data file isn't valid JSON or isn't a list of sessions.

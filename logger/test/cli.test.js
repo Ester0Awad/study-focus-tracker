@@ -179,3 +179,33 @@ test("logger --replay and the dashboard explain bad arguments instead of crashin
     assert.doesNotMatch(result.stderr, /^\s+at /m);
   }
 });
+
+test("summary --json prints valid JSON when no sessions are recorded yet", () => {
+  const empty = join(mkdtempSync(join(tmpdir(), "focus-empty-")), "sessions.json");
+  writeFileSync(empty, "[]");
+  const result = spawnSync(process.execPath, ["summary.js", "--json"], {
+    cwd: dir, encoding: "utf8", timeout: 5000, env: { ...process.env, FOCUS_DATA_FILE: empty },
+  });
+  assert.equal(result.status, 0);
+  const stats = JSON.parse(result.stdout);
+  assert.equal(stats.sessions, 0);
+  assert.equal(stats.total_focus_minutes, 0);
+  assert.equal(stats.streak_days, 0);
+});
+
+test("export-csv --out explains a missing folder or a folder path", () => {
+  const folder = mkdtempSync(join(tmpdir(), "focus-out-"));
+  const data = join(folder, "sessions.json");
+  writeFileSync(data, "[]");
+  for (const [out, message] of [
+    [join(folder, "nope", "focus.csv"), /that folder doesn't exist/],
+    [folder, /that's a folder/],
+  ]) {
+    const result = spawnSync(process.execPath, ["export-csv.js", "--out", out], {
+      cwd: dir, encoding: "utf8", timeout: 5000, env: { ...process.env, FOCUS_DATA_FILE: data },
+    });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, message);
+    assert.doesNotMatch(result.stderr, /^\s+at /m);
+  }
+});

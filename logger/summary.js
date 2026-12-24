@@ -64,7 +64,8 @@ try {
   process.exit(1);
 }
 const sessions = sortByStart(parsed);
-if (sessions.length === 0) {
+// --json always prints JSON, so scripts can parse it before the first session too.
+if (sessions.length === 0 && !process.argv.includes("--json")) {
   console.log("No sessions recorded yet. Press the button on the tracker to start one!");
   process.exit(0);
 }

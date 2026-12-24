@@ -45,5 +45,12 @@ try {
   console.error(`Couldn't read ${json}. Check that it's valid JSON.`);
   process.exit(1);
 }
-writeFileSync(csv, sessionsToCsv(sessions));
+const text = sessionsToCsv(sessions);
+try {
+  writeFileSync(csv, text);
+} catch (err) {
+  const reason = err.code === "ENOENT" ? "that folder doesn't exist" : err.code === "EISDIR" ? "that's a folder, so add a file name" : err.message;
+  console.error(`Couldn't write ${csv}: ${reason}.`);
+  process.exit(1);
+}
 console.log(`Wrote ${sessions.length} ${sessions.length === 1 ? "session" : "sessions"} to ${csv}`);

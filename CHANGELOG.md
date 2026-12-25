@@ -11,6 +11,8 @@
 - README troubleshooting entry for the "Couldn't read …" message.
 
 ### Fixed
+- `npm start` reports a mistyped option such as `--reply` instead of trying to open it as a serial port.
+- `npm start -- --replay` prints a clear message instead of a stack trace when it is given a folder.
 - `npm run summary -- --json` prints JSON (with zeros) when there are no sessions in the file yet, instead of a text message.
 - `npm run export-csv -- --out` prints a clear message instead of a stack trace when the folder doesn't exist or the path is a folder.
 - `npm run summary`, `npm run export-csv` and `npm run dashboard` report a mistyped option instead of silently ignoring it.

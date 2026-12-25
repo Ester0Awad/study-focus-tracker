@@ -31,6 +31,11 @@ async function openLines(args) {
     }
     return createInterface({ input: createReadStream(args[1]) });
   }
+  // Port names never start with "-", so this is a mistyped option, not a port.
+  if (args[0]?.startsWith("-")) {
+    console.error(`Unknown option: ${args[0]}. Run npm start -- --help to see the options.`);
+    process.exit(1);
+  }
   const { SerialPort } = await import("serialport");
   const { ReadlineParser } = await import("@serialport/parser-readline");
   const path = args[0] ?? pickArduinoPort(await SerialPort.list());

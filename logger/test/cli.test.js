@@ -209,3 +209,21 @@ test("export-csv --out explains a missing folder or a folder path", () => {
     assert.doesNotMatch(result.stderr, /^\s+at /m);
   }
 });
+
+test("logger reports a mistyped option instead of treating it as a serial port", () => {
+  const result = spawnSync(process.execPath, ["index.js", "--reply", "sample-events.txt"], {
+    cwd: dir, encoding: "utf8", timeout: 5000, env: { ...process.env, FOCUS_DATA_FILE: dataFile },
+  });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Unknown option: --reply/);
+  assert.doesNotMatch(result.stdout, /Listening on/);
+});
+
+test("logger --replay explains when it's given a folder", () => {
+  const result = spawnSync(process.execPath, ["index.js", "--replay", "test"], {
+    cwd: dir, encoding: "utf8", timeout: 5000, env: { ...process.env, FOCUS_DATA_FILE: dataFile },
+  });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /test is a folder/);
+  assert.doesNotMatch(result.stderr, /^\s+at /m);
+});

@@ -57,10 +57,10 @@
   </section>
 </main>
 <script type="module">
-import { sortByStart, focusByDay, focusByWeek, focusByHour, dayKey, studyStreak, personalBests } from "/sessions.js";
+import { sortByStart, focusByDay, focusByWeek, focusByHour, dayKey, studyStreak, personalBests, validSessions } from "/sessions.js";
 
 const res = await fetch("/api/sessions");
-const sessions = sortByStart(await res.json());
+const sessions = sortByStart(validSessions(await res.json()));
 document.getElementById("updated").textContent = ` (last updated ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })})`;
 const isSample = res.headers.get("X-Sample-Data") === "true";
 document.getElementById("sample").hidden = !isSample;

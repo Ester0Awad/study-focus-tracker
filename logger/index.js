@@ -10,7 +10,7 @@
 import { appendSession, loadSessions } from "./storage.js";
 import { createInterface } from "node:readline";
 import { createReadStream, existsSync, statSync } from "node:fs";
-import { dayKey, focusByDay, parseLine, pickArduinoPort, SessionTracker, studyStreak } from "./sessions.js";
+import { dayKey, focusByDay, parseLine, pickArduinoPort, SessionTracker, studyStreak, validSessions } from "./sessions.js";
 
 function saveSession(session) {
   appendSession(session);
@@ -77,7 +77,7 @@ process.on("SIGINT", () => {
     console.log("\nStopped during a session; saving it as partial.");
     saveSession(partial);
   }
-  const all = loadSessions();
+  const all = validSessions(loadSessions());
   const today = focusByDay(all)[dayKey(new Date())] ?? 0;
   const streak = studyStreak(all);
   console.log(`\nFocus today: ${Math.round(today)} min. Streak: ${streak} ${streak === 1 ? "day" : "days"}. See you next session!`);

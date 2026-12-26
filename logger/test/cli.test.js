@@ -238,3 +238,15 @@ test("summary skips broken entries, says so, and keeps --json valid", () => {
   assert.equal(JSON.parse(result.stdout).sessions, 1);
   assert.match(result.stderr, /Skipped 2 entries/);
 });
+
+test("export-csv skips broken entries and says so", () => {
+  const file = join(mkdtempSync(join(tmpdir(), "focus-mixed-")), "sessions.json");
+  writeFileSync(file, JSON.stringify([null, { started_at: "2026-12-01T15:00:00.000Z", focus_minutes: 40 }]));
+  const result = spawnSync(process.execPath, ["export-csv.js"], {
+    cwd: dir, encoding: "utf8", timeout: 5000, env: { ...process.env, FOCUS_DATA_FILE: file },
+  });
+  assert.equal(result.status, 0);
+  assert.match(result.stderr, /Skipped 1 entry/);
+  assert.match(result.stdout, /Wrote 1 session /);
+  assert.equal(readFileSync(file.replace(/\.json$/, ".csv"), "utf8").trim().split("\n").length, 2);
+});

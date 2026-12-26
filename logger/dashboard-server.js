@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { unknownOption } from "./args.js";
-import { sessionsToCsv } from "./sessions.js";
+import { sessionsToCsv, validSessions } from "./sessions.js";
 import { DATA_FILE } from "./storage.js";
 
 const portArg = process.argv.indexOf("--port");
@@ -29,7 +29,7 @@ export const server = createServer((req, res) => {
     try {
       const sessions = JSON.parse(readFileSync(dataFile, "utf8"));
       if (!Array.isArray(sessions)) throw new Error("not a list");
-      csv = sessionsToCsv(sessions);
+      csv = sessionsToCsv(validSessions(sessions));
     } catch {
       // A half-written or hand-edited file shouldn't crash the server.
       res.writeHead(500, { "Content-Type": "text/plain" });

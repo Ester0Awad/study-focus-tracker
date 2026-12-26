@@ -27,3 +27,10 @@ test("CSV download is a 500 when the data file isn't a list of sessions", async 
   assert.equal(res.status, 500);
   assert.match(await res.text(), /Couldn't read/);
 });
+
+test("CSV download skips broken entries in the list", async () => {
+  writeFileSync(file, JSON.stringify([null, { started_at: "2026-12-01T15:00:00.000Z", focus_minutes: 40 }]));
+  const res = await fetch(base + "/api/sessions.csv");
+  assert.equal(res.status, 200);
+  assert.equal((await res.text()).trim().split("\n").length, 2);
+});

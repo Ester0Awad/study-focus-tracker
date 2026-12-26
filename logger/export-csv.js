@@ -2,7 +2,7 @@
 // in Excel / Google Sheets.  Usage: npm run export-csv
 //                                     npm run export-csv -- --out ~/Desktop/focus.csv
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { sessionsToCsv } from "./sessions.js";
+import { sessionsToCsv, validSessions } from "./sessions.js";
 import { unknownOption } from "./args.js";
 import { DATA_FILE } from "./storage.js";
 
@@ -44,6 +44,12 @@ try {
 } catch {
   console.error(`Couldn't read ${json}. Check that it's valid JSON.`);
   process.exit(1);
+}
+const total = sessions.length;
+sessions = validSessions(sessions);
+const skipped = total - sessions.length;
+if (skipped > 0) {
+  console.error(`Skipped ${skipped} ${skipped === 1 ? "entry" : "entries"} in ${json} without a valid start time and focus minutes.`);
 }
 const text = sessionsToCsv(sessions);
 try {

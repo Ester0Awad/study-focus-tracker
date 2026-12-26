@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseLine, SessionTracker, focusByDay, studyStreak, pickArduinoPort, focusByWeek, personalBests, focusByHour, sortByStart, formatHM } from "../sessions.js";
+import { parseLine, SessionTracker, focusByDay, studyStreak, pickArduinoPort, focusByWeek, personalBests, focusByHour, sortByStart, formatHM, validSessions } from "../sessions.js";
 
 test("parseLine reads JSON events and ignores noise", () => {
   assert.deepEqual(parseLine('{"event":"present","ms":10}\r'), { event: "present", ms: 10 });
@@ -182,4 +182,10 @@ test("formatHM never shows 60 minutes", () => {
   assert.equal(formatHM(119.7), "2h  0m");
   assert.equal(formatHM(90), "1h 30m");
   assert.equal(formatHM(5.4), "0h  5m");
+});
+
+test("validSessions keeps real sessions and drops broken entries", () => {
+  const good = { started_at: "2026-12-01T15:00:00.000Z", focus_minutes: 0 };
+  const broken = [null, 5, "x", {}, { started_at: "oops", focus_minutes: 5 }, { started_at: null, focus_minutes: 5 }, { started_at: good.started_at }];
+  assert.deepEqual(validSessions([broken[0], good, ...broken.slice(1)]), [good]);
 });

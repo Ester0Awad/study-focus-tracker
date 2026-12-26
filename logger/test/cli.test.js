@@ -227,3 +227,14 @@ test("logger --replay explains when it's given a folder", () => {
   assert.match(result.stderr, /test is a folder/);
   assert.doesNotMatch(result.stderr, /^\s+at /m);
 });
+
+test("summary skips broken entries, says so, and keeps --json valid", () => {
+  const file = join(mkdtempSync(join(tmpdir(), "focus-mixed-")), "sessions.json");
+  writeFileSync(file, JSON.stringify([null, { started_at: "2026-12-01T15:00:00.000Z", focus_minutes: 40 }, { started_at: "oops" }]));
+  const result = spawnSync(process.execPath, ["summary.js", "--json"], {
+    cwd: dir, encoding: "utf8", timeout: 5000, env: { ...process.env, FOCUS_DATA_FILE: file },
+  });
+  assert.equal(result.status, 0);
+  assert.equal(JSON.parse(result.stdout).sessions, 1);
+  assert.match(result.stderr, /Skipped 2 entries/);
+});

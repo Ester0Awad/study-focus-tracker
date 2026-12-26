@@ -8,7 +8,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { unknownOption } from "./args.js";
 import { DATA_FILE } from "./storage.js";
-import { formatHM, sortByStart, dayKey, focusByDay, focusByHour, focusByWeek, personalBests, studyStreak } from "./sessions.js";
+import { formatHM, sortByStart, dayKey, focusByDay, focusByHour, focusByWeek, personalBests, studyStreak, validSessions } from "./sessions.js";
 
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
   console.log(`Usage: npm run summary -- [options]
@@ -63,7 +63,12 @@ try {
   console.error(`Couldn't read ${file}. Check that it's valid JSON.`);
   process.exit(1);
 }
-const sessions = sortByStart(parsed);
+const sessions = sortByStart(validSessions(parsed));
+const skipped = parsed.length - sessions.length;
+if (skipped > 0) {
+  // On stderr, so --json output stays valid.
+  console.error(`Skipped ${skipped} ${skipped === 1 ? "entry" : "entries"} in ${file} without a valid start time and focus minutes.`);
+}
 // --json always prints JSON, so scripts can parse it before the first session too.
 if (sessions.length === 0 && !process.argv.includes("--json")) {
   console.log("No sessions recorded yet. Press the button on the tracker to start one!");

@@ -79,6 +79,19 @@ export class SessionTracker {
   }
 }
 
+/**
+ * Only the entries that are real sessions: a readable start time and a number of focus minutes.
+ * A hand-edited file can contain others (null, a missing date), which would break the totals.
+ */
+export function validSessions(entries) {
+  return entries.filter(
+    (s) =>
+      typeof s?.started_at === "string" &&
+      !Number.isNaN(Date.parse(s.started_at)) &&
+      Number.isFinite(s.focus_minutes)
+  );
+}
+
 /** Sessions sorted oldest first by start time (returns a new array). */
 export function sortByStart(sessions) {
   return [...sessions].sort((a, b) => new Date(a.started_at) - new Date(b.started_at));

@@ -11,6 +11,7 @@
 - README troubleshooting entry for the "Couldn't read …" message.
 
 ### Fixed
+- A broken entry in the sessions file (such as `null` or a missing date after a hand edit) is skipped instead of crashing the summary, CSV export, dashboard and the logger's exit message. The summary and export say how many they skipped.
 - `npm start` reports a mistyped option such as `--reply` instead of trying to open it as a serial port.
 - `npm start -- --replay` prints a clear message instead of a stack trace when it is given a folder.
 - `npm run summary -- --json` prints JSON (with zeros) when there are no sessions in the file yet, instead of a text message.

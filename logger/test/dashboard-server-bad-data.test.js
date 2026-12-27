@@ -34,3 +34,12 @@ test("CSV download skips broken entries in the list", async () => {
   assert.equal(res.status, 200);
   assert.equal((await res.text()).trim().split("\n").length, 2);
 });
+
+test("sessions JSON is a 500 with a clear message when the data file is broken", async () => {
+  for (const broken of ["[{ not json", "{}"]) {
+    writeFileSync(file, broken);
+    const res = await fetch(base + "/api/sessions");
+    assert.equal(res.status, 500);
+    assert.match(await res.text(), /Couldn't read/);
+  }
+});

@@ -21,8 +21,15 @@ export const server = createServer((req, res) => {
   const real = DATA_FILE;
   const dataFile = existsSync(real) ? real : new URL("dashboard/sample-sessions.json", root);
   if (path === "/api/sessions") {
+    const text = readFileSync(dataFile, "utf8");
+    try {
+      if (!Array.isArray(JSON.parse(text))) throw new Error("not a list");
+    } catch {
+      res.writeHead(500, { "Content-Type": "text/plain" });
+      return res.end(`Couldn't read ${real}. Check that it's valid JSON.`);
+    }
     res.writeHead(200, { "Content-Type": "application/json", "X-Sample-Data": String(!existsSync(real)) });
-    return res.end(readFileSync(dataFile));
+    return res.end(text);
   }
   if (path === "/api/sessions.csv") {
     let csv;

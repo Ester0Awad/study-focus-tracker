@@ -60,6 +60,14 @@
 import { sortByStart, focusByDay, focusByWeek, focusByHour, dayKey, studyStreak, personalBests, validSessions } from "/sessions.js";
 
 const res = await fetch("/api/sessions");
+if (!res.ok) {
+  // Say what's wrong instead of showing empty cards, and try again in a minute.
+  const notice = document.getElementById("sample");
+  notice.textContent = await res.text();
+  notice.hidden = false;
+  setTimeout(() => location.reload(), 60000);
+  throw new Error(notice.textContent);
+}
 const sessions = sortByStart(validSessions(await res.json()));
 document.getElementById("updated").textContent = ` (last updated ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })})`;
 const isSample = res.headers.get("X-Sample-Data") === "true";

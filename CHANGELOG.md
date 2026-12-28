@@ -11,6 +11,8 @@
 - README troubleshooting entry for the "Couldn't read …" message.
 
 ### Fixed
+- If the USB cable is unplugged during a session, the logger saves the session as partial and stops, instead of waiting forever.
+- `npm start` prints a clear message instead of a stack trace when the serial port can't be opened.
 - The dashboard says when the data file can't be read, instead of showing empty cards.
 - A broken entry in the sessions file (such as `null` or a missing date after a hand edit) is skipped instead of crashing the summary, CSV export, dashboard and the logger's exit message. The summary and export say how many they skipped.
 - `npm start` reports a mistyped option such as `--reply` instead of trying to open it as a serial port.

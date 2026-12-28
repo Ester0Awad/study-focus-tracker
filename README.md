@@ -153,13 +153,13 @@ To pick `PRESENT_DISTANCE_CM`, open the Serial Monitor, sit normally, then lean 
 
 | Problem | Fix |
 |---|---|
-| Logger says it can't find the port | Close the Arduino IDE's Serial Monitor (only one program can use the port), then check the port name (`ls /dev/tty.usb*` on Mac) and pass it: `npm start -- /dev/tty.usbmodem1101`, or `npm start -- COM3` on Windows. |
+| Logger says it can't find the port, or "Problem with …" | Close the Arduino IDE's Serial Monitor (only one program can use the port), then check the port name (`ls /dev/tty.usb*` on Mac) and pass it: `npm start -- /dev/tty.usbmodem1101`, or `npm start -- COM3` on Windows. |
 | Serial Monitor shows garbled text | Set the baud rate to **115200**. |
 | Logger prints `sensor_error` | The sensor got no echo for 5 seconds. Check the TRIG (D9) and ECHO (D10) wires and that VCC is on 5V. |
 | It always says `away` | Check TRIG is on D9 and ECHO on D10, and that the sensor faces where you sit. Very soft surfaces like a hoodie can absorb the sound, so try aiming at your chest or face. |
 | The button doesn't do anything | Test without it: type `s` and press Enter in the Serial Monitor to start or stop a session. If that works, check the button's wires (D2 and GND). |
 | The button starts and stops many times | The wire is loose, or it's not wired from D2 to GND. |
-| A session disappeared | Sessions are saved when they end. If you stop the logger with Ctrl+C mid-session, it's saved and marked *partial*. If the board resets (USB unplugged) mid-session, that session is lost and the logger prints a warning. |
+| A session disappeared | Sessions are saved when they end. If you stop the logger with Ctrl+C mid-session, it's saved and marked *partial*. If the USB cable is unplugged, the logger saves the session as *partial* and stops; plug the board back in and run `npm start` again. If the board resets while the logger is still connected, that session is lost and the logger prints a warning. |
 | Summary, CSV export or dashboard says "Couldn't read …" | The data file (`data/sessions.json`, or your `FOCUS_DATA_FILE`) isn't a valid list of sessions, usually after a hand edit. Fix or delete it. The logger itself moves a broken file aside to `sessions.json.bad-<time>` and starts a new one. |
 
 ## Roadmap

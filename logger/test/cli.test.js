@@ -250,3 +250,14 @@ test("export-csv skips broken entries and says so", () => {
   assert.match(result.stdout, /Wrote 1 session /);
   assert.equal(readFileSync(file.replace(/\.json$/, ".csv"), "utf8").trim().split("\n").length, 2);
 });
+
+test("logger explains when the serial port can't be opened", () => {
+  const result = spawnSync(process.execPath, ["index.js", "/dev/tty.not-a-real-port"], {
+    cwd: dir, encoding: "utf8", timeout: 5000, env: { ...process.env, FOCUS_DATA_FILE: dataFile },
+  });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Problem with \/dev\/tty\.not-a-real-port/);
+  assert.match(result.stderr, /plugged in/);
+  assert.doesNotMatch(result.stdout, /Listening on/);
+  assert.doesNotMatch(result.stderr, /^\s+at /m);
+});

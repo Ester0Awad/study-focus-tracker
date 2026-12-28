@@ -49,7 +49,12 @@ async function openLines(args) {
     process.exit(1);
   }
   const port = new SerialPort({ path, baudRate: 115200 });
-  console.log(`Listening on ${path}... (type s + Enter to start/stop a session)`);
+  port.on("open", () => console.log(`Listening on ${path}... (type s + Enter to start/stop a session)`));
+  port.on("error", (err) => {
+    console.error(`Problem with ${path}: ${err.message}`);
+    console.error("Check that the board is plugged in and that the Arduino IDE's Serial Monitor is closed.");
+    process.exit(1);
+  });
   // Forward "s" typed here to the board, which starts/stops a session like the button.
   createInterface({ input: process.stdin }).on("line", (line) => {
     if (line.trim().toLowerCase() === "s") port.write("s");

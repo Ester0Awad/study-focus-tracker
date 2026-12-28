@@ -53,6 +53,13 @@ async function openLines(args) {
   port.on("error", (err) => {
     console.error(`Problem with ${path}: ${err.message}`);
     console.error("Check that the board is plugged in and that the Arduino IDE's Serial Monitor is closed.");
+    savePartial();
+    process.exit(1);
+  });
+  // The board was unplugged: save the running session and stop, instead of waiting forever.
+  port.on("close", () => {
+    console.error(`\nLost the connection to ${path}. Plug the board back in and run npm start again.`);
+    savePartial();
     process.exit(1);
   });
   // Forward "s" typed here to the board, which starts/stops a session like the button.
@@ -75,13 +82,17 @@ Sessions are saved to data/sessions.json (set FOCUS_DATA_FILE to change). See al
 
 const tracker = new SessionTracker();
 
-// On Ctrl+C during a session, keep what was recorded so far instead of losing it.
-process.on("SIGINT", () => {
+// If the logger stops during a session, keep what was recorded so far instead of losing it.
+function savePartial() {
   const partial = tracker.flush();
   if (partial) {
     console.log("\nStopped during a session; saving it as partial.");
     saveSession(partial);
   }
+}
+
+process.on("SIGINT", () => {
+  savePartial();
   const all = validSessions(loadSessions());
   const today = focusByDay(all)[dayKey(new Date())] ?? 0;
   const streak = studyStreak(all);

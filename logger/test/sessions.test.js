@@ -189,3 +189,12 @@ test("validSessions keeps real sessions and drops broken entries", () => {
   const broken = [null, 5, "x", {}, { started_at: "oops", focus_minutes: 5 }, { started_at: null, focus_minutes: 5 }, { started_at: good.started_at }];
   assert.deepEqual(validSessions([broken[0], good, ...broken.slice(1)]), [good]);
 });
+
+test("studyStreak ends when the goal is zero or negative", { timeout: 5000 }, () => {
+  const today = new Date(2026, 11, 10, 12);
+  const sessions = [{ started_at: today.toISOString(), focus_minutes: 5 }];
+  for (const goal of [0, -5]) {
+    assert.equal(studyStreak(sessions, today, goal), 1);
+    assert.equal(studyStreak([], today, goal), 0);
+  }
+});

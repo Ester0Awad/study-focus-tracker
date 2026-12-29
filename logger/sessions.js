@@ -168,7 +168,9 @@ export function personalBests(sessions) {
  */
 export function studyStreak(sessions, today = new Date(), goalMinutes = 30) {
   const byDay = focusByDay(sessions);
-  const met = (d) => (byDay[dayKey(d)] ?? 0) >= goalMinutes;
+  // A day without any focus never counts. Otherwise a goal of 0 or less would be met on
+  // every past day and the loop below would never end.
+  const met = (d) => byDay[dayKey(d)] > 0 && byDay[dayKey(d)] >= goalMinutes;
   const d = new Date(today);
   if (!met(d)) d.setDate(d.getDate() - 1);
   let streak = 0;

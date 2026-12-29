@@ -161,6 +161,12 @@ export function personalBests(sessions) {
   return { longestSession: longest, bestDay };
 }
 
+/** A goal in minutes from text such as a URL value, or `fallback` if it isn't a positive number. */
+export function parseGoal(text, fallback) {
+  const minutes = Number(text);
+  return Number.isFinite(minutes) && minutes > 0 ? minutes : fallback;
+}
+
 /**
  * Number of days in a row, up to `today`, with at least `goalMinutes` of focus.
  * If today's goal isn't met yet, the streak counts back from yesterday, so it

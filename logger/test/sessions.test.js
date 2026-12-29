@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseLine, SessionTracker, focusByDay, studyStreak, pickArduinoPort, focusByWeek, personalBests, focusByHour, sortByStart, formatHM, validSessions } from "../sessions.js";
+import { parseLine, SessionTracker, focusByDay, studyStreak, pickArduinoPort, focusByWeek, personalBests, focusByHour, sortByStart, formatHM, validSessions, parseGoal } from "../sessions.js";
 
 test("parseLine reads JSON events and ignores noise", () => {
   assert.deepEqual(parseLine('{"event":"present","ms":10}\r'), { event: "present", ms: 10 });
@@ -197,4 +197,9 @@ test("studyStreak ends when the goal is zero or negative", { timeout: 5000 }, ()
     assert.equal(studyStreak(sessions, today, goal), 1);
     assert.equal(studyStreak([], today, goal), 0);
   }
+});
+
+test("parseGoal falls back unless the text is a positive number", () => {
+  assert.equal(parseGoal("45", 30), 45);
+  for (const text of [null, "", "abc", "0", "-5", "Infinity"]) assert.equal(parseGoal(text, 30), 30, String(text));
 });

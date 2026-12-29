@@ -57,7 +57,7 @@
   </section>
 </main>
 <script type="module">
-import { sortByStart, focusByDay, focusByWeek, focusByHour, dayKey, studyStreak, personalBests, validSessions } from "/sessions.js";
+import { sortByStart, focusByDay, focusByWeek, focusByHour, dayKey, studyStreak, personalBests, validSessions, parseGoal } from "/sessions.js";
 
 const res = await fetch("/api/sessions");
 if (!res.ok) {
@@ -117,13 +117,13 @@ if (bestDay) {
 }
 
 // Daily goal can be changed with ?goal=45 in the URL.
-const goal = Number(new URLSearchParams(location.search).get("goal")) || 30;
+const goal = parseGoal(new URLSearchParams(location.search).get("goal"), 30);
 const streak = studyStreak(sessions, last, goal);
 document.getElementById("goal").textContent = goal;
 document.getElementById("streak").textContent = `${streak} ${streak === 1 ? "day" : "days"}`;
 
 // Weekly goal (Monday to Sunday). Defaults to 5 days' worth of the daily goal; change with ?week=300.
-const weekGoal = Number(new URLSearchParams(location.search).get("week")) || goal * 5;
+const weekGoal = parseGoal(new URLSearchParams(location.search).get("week"), goal * 5);
 const monday = new Date(last);
 monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
 const weekDone = focusByWeek(sessions)[dayKey(monday)] ?? 0;

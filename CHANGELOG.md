@@ -11,6 +11,7 @@
 - README troubleshooting entry for the "Couldn't read …" message.
 
 ### Fixed
+- The dashboard no longer freezes with a negative goal in the URL (`?goal=-5`); goals that aren't positive numbers fall back to the defaults.
 - If the USB cable is unplugged during a session, the logger saves the session as partial and stops, instead of waiting forever.
 - `npm start` prints a clear message instead of a stack trace when the serial port can't be opened.
 - The dashboard says when the data file can't be read, instead of showing empty cards.

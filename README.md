@@ -110,7 +110,7 @@ The streak counts days in a row with at least 30 focus minutes. To use a differe
 
 If you haven't studied yet today, the Today card says when your last session was.
 
-The weekly progress bar counts Monday to Sunday. Its goal is 5 days of your daily goal (150 minutes by default); set your own with `?week=300`.
+The weekly progress bar counts Monday to Sunday. Its goal is 5 days of your daily goal (150 minutes by default); set your own with `?week=300`. Values that aren't positive numbers are ignored, and the defaults are used.
 
 For a quick look in the terminal instead:
 
